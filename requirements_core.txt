@@ -1,0 +1,32 @@
+# 依赖清单（建议，非原始清单）
+#
+# 说明：原包未提供 requirements.txt，README 只给了零散的 pip 命令。
+# 本文件按 03_Code 下全部 .py 的 import 语句反推得到，版本号仅为建议值，
+# 请按你的 CUDA / 系统环境对齐。torch、faiss、rdkit 的版本差异会直接影响数值结果。
+
+# ---- 必需 ----
+numpy>=1.23
+pandas>=1.5
+h5py>=3.7
+tqdm
+scikit-learn
+matplotlib
+tensorboard
+rdkit>=2022.9          # 分子标准化、Morgan 指纹、Murcko scaffold
+faiss-cpu>=1.7         # 有 GPU 可换 faiss-gpu
+torch>=2.0             # 论文环境为 cu121；单卡 3090 即可
+
+# ---- 预处理（preprocess_nist20.py 用到）----
+pathos                 # 并行；代码里用了 multiprocess.context + pathos.multiprocessing
+multiprocess
+
+# ---- 基线与可视化（run_exp_a / run_exp_d 用到）----
+matchms
+spec2vec
+gensim
+ms2deepscore
+umap-learn
+
+# ---- ICEBERG 预测器（06 目录，单独环境）----
+# 建议按 06_ICEBERG_Predictor/environment.yml 或 requirements.txt 单独建环境，
+# 依赖含 torch-scatter（05_Predicted_Spectra_and_Index/ICEBERG_Input_Labels 里有对应 whl）

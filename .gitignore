@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.venv/
+venv/
+
+# Experiment outputs and data (not redistributed with the code)
+data/
+outputs/
+experiments/
+*.hdf5
+*.h5
+*.pkl
+*.pickle
+*.pt
+*.pth
+*.npz
+*.npy
+*.faiss
+*.parquet
+*.jsonl
+*.msp
+*.mgf
+*.SDF
+*.sdf
+*.polars
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
