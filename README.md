@@ -1,8 +1,8 @@
-# FiST — From coverage to discrimination
+﻿# FiST — From spectral coverage to molecular discrimination
 
 Code accompanying the manuscript
 
-> **From coverage to discrimination: the shifting bottleneck of small-molecule identification by tandem mass spectrometry**
+> **From spectral coverage to molecular discrimination: a shifting bottleneck in tandem mass spectrometry identification**
 
 FiST is a 6-layer Transformer spectral encoder with mass-difference-biased self-attention, global condition embeddings and cross-attention pooling. The working code uses the internal name **PiST / PiST v2** for the same model (it appears in the class names and checkpoint filenames); **FiST** is the name used in the manuscript.
 
