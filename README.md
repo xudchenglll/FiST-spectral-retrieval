@@ -1,4 +1,4 @@
-﻿# FiST — From spectral coverage to molecular discrimination
+# FiST — From spectral coverage to molecular discrimination
 
 Code accompanying the manuscript
 
@@ -85,6 +85,10 @@ Adapter calibration, multi-source index construction, and retrieval evaluation (
 | Domain gap and calibration | `analysis/recompute_gap.py`, `analysis/mmd_5k.py`, `analysis/calib_5k.py`, `analysis/train_eval_full.py` |
 
 The scripts are research code: many contain hard-coded paths, load cached arrays produced by earlier steps, and write JSON/NPZ outputs that are then used by downstream scripts. `docs/ANALYSIS_INDEX.md` gives a one-line purpose for every included script.
+
+### New core-evidence analyses (December 2026)
+
+The controlled candidate-crowding titration, compound-cluster bootstrap, MoNA rescue/crowding decomposition, nested-CV PubChem re-ranking, and instrument/CE stratification scripts are included in `analysis/` and listed at the end of `docs/ANALYSIS_INDEX.md`. They read the same cached FiST embeddings and spectrum tables described above; key intermediates are `migration_perquery.npz`, `mona_mechanism_official_top1.npz`, `E_q_test.npy`, `meta_a.parquet`, `train_real_emb.npy`, `gnps_emb.npz` and `massbank_emb3.npz`. All scripts still need the local path constants adjusted. Output JSON/NPZ files carry the numerical results reported in the revised manuscript; no raw NIST20 data or model weights are redistributed here.
 
 ## Notes
 

@@ -70,3 +70,17 @@ One-line purpose of each script in `analysis/` (from the script docstring). Path
 | `train_eval_2k.py` | 用 2,000 个 train 化合物训练 Adapter，在 300 个 test 化合物上无泄漏评测。 |
 | `train_eval_full.py` | 全量复刻：21k train 化合物训练 Adapter，在 27,003 条 test 查询上评测。 |
 | `why_calib_no_gain.py` | 诊断：校准在真实数据上为何没有增益。 |
+| `gastric_crowding_relative.py` | Controlled crowding: all covered gastric queries; fix correct entries, retain a random fraction of wrong candidates (exact expected Top-1). |
+| `gastric_crowding_subsampling.py` | Controlled crowding: fixed high-crowd cohort with at least 200 wrong candidates, D=10-200 absolute distractor count. |
+| `gastric_baseline_crowding.py` | Same controlled crowding for FiST and Modified Cosine on a random 500/cell-line sample. |
+| `gastric_structural_distractors_fist.py` | ECFP4 Tanimoto-stratified distractors: random10 vs 10 most/least structurally similar wrong candidates. |
+| `build_library_fp.py` | Build Morgan ECFP4 fingerprints for the experimental library compounds (input for the structural-distractor analysis). |
+| `gastric_cluster_bootstrap.py` | Target-compound cluster bootstrap for expansion/MoNA R@1, coverage and conditional hit rate. |
+| `gastric_cluster_bootstrap_cellstrat.py` | Cell-line-stratified compound-cluster bootstrap sensitivity analysis. |
+| `mona_mechanism_counts.py` | MoNA candidate-count and coverage shift by polarity. |
+| `mona_mechanism_official_top1.py` | Per-query post-MoNA Top-1 recomputation used for the rescue/crowding decomposition. |
+| `rerank_v2_nestedcv.py` | PubChem re-ranking with compound-grouped 5-fold tuning (fixes test-set weight selection). |
+| `rerank_v2_tanimoto_oof.py` | Top-1 Tanimoto under the nested-CV re-ranking weights. |
+| `nist20_instrument_ce_analysis.py` | NIST20 test instrument/true-CE stratification and opposite-instrument library analysis. |
+| `ce_source_metadata_summary.py` | CE/instrument metadata coverage and GNPS CE-sweep summary by polarity. |
+| `make_standards_shortlist.py` | Prioritized standards-validation candidate shortlist from existing gastric target statistics. |
