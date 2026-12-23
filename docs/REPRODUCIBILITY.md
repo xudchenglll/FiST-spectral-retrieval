@@ -1,4 +1,4 @@
-# Reproducibility notes
+﻿# Reproducibility notes
 
 ## What is where
 
@@ -37,8 +37,8 @@ Example for the original workstation layout (Linux/WSL):
 
 ```bash
 export FIST_REPRO_ROOT=/home/youruser/repro
-export FIST_ZXF_ROOT=/mnt/e/yourdata/zxf
-export FIST_IHD_ROOT=/mnt/e/yourdata/ihdu
+export FIST_ZXF_ROOT=/data/yourdata/zxf
+export FIST_IHD_ROOT=/data/yourdata/ihdu
 export FIST_LEGACY_ROOT=/your/legacy/SpectralVec
 ```
 
