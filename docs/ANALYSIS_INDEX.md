@@ -1,6 +1,6 @@
 # Analysis script index
 
-One-line purpose of each script in `analysis/` (from the script docstring). Paths to data are hard-coded and must be edited before running.
+One-line purpose of each script in `analysis/` (from the script docstring). All scripts resolve data roots from environment variables through `fist_paths.py`; see the repository README for the variables.
 
 | Script | Purpose |
 |---|---|

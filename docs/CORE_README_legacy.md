@@ -25,7 +25,7 @@ spectral_encoder_v3/
 建议使用 conda 或 virtualenv，并安装与当前 CUDA/PyTorch 版本匹配的包。
 
 ```bash
-cd /data/zhangxiaofeng/SpectralVec/spectral_encoder_v3
+cd ${FIST_LEGACY_ROOT}/SpectralVec/spectral_encoder_v3
 
 # 示例：按机器环境选择合适的 PyTorch/CUDA 版本
 pip install numpy pandas h5py tqdm scikit-learn matplotlib tensorboard
@@ -438,7 +438,7 @@ python run_ch4_domain_gap.py \
 
 ## 常见注意事项
 
-1. 绝大多数脚本应在项目根目录运行：`/data/zhangxiaofeng/SpectralVec/spectral_encoder_v3`。
+1. 绝大多数脚本应在项目根目录运行：`${FIST_LEGACY_ROOT}/SpectralVec/spectral_encoder_v3`。
 2. `labels_with_split.tsv` 是训练/评估常用标签文件；如果从 `labels.tsv` 重新开始，需要先运行 `split_dataset.py`。
 3. `InChIKey` 前 14 位通常作为同一 2D 结构的匹配标准。
 4. RAG 检索通常先用 precursor m/z 做 ±ppm 预过滤，再在候选集中做向量内积/余弦检索。

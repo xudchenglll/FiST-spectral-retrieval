@@ -1,3 +1,4 @@
+import fist_paths as _fp
 """
 validate_data.py - 数据验证脚本
 
@@ -8,7 +9,7 @@ validate_data.py - 数据验证脚本
 4. 生成验证报告
 
 使用方法:
-    python validate_data.py --hdf5-file /data/zhangxiaofeng/SpectralVec/spectral_encoder_v3/data/nist20_processed.hdf5 --labels-file /data/zhangxiaofeng/SpectralVec/spectral_encoder_v3/data/labels.tsv
+    python validate_data.py --hdf5-file ${FIST_LEGACY_ROOT}/SpectralVec/spectral_encoder_v3/data/nist20_processed.hdf5 --labels-file ${FIST_LEGACY_ROOT}/SpectralVec/spectral_encoder_v3/data/labels.tsv
 """
 
 import argparse
@@ -243,13 +244,13 @@ def main():
     parser.add_argument(
         "--hdf5-file",
         type=str,
-        default="/data/zhangxiaofeng/SpectralVec/spectral_encoder_v3/data/nist20_processed.hdf5",
+        default=_fp.LEGACY_ROOT + '/SpectralVec/spectral_encoder_v3/data/nist20_processed.hdf5',
         help="Path to HDF5 file",
     )
     parser.add_argument(
         "--labels-file",
         type=str,
-        default="/data/zhangxiaofeng/SpectralVec/spectral_encoder_v3/data/labels.tsv",
+        default=_fp.LEGACY_ROOT + '/SpectralVec/spectral_encoder_v3/data/labels.tsv',
         help="Path to labels.tsv file",
     )
     args = parser.parse_args()

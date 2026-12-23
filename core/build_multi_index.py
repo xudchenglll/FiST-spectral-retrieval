@@ -9,7 +9,7 @@ build_multi_index.py - 构建多源 FAISS 索引 (用于 E2 实验)
     E: NIST20 Real + NIST20 Predicted (Adapter) + HMDB Predicted (Adapter)
 
 使用方法:
-    python build_multi_index.py --nist-real-prefix /data/zhangxiaofeng/SpectralVec/spectral_encoder_v3/outputs/cache/nist20_train --nist-pred-raw-prefix /data/zhangxiaofeng/SpectralVec/spectral_encoder_v3/outputs/cache/nist_pred_raw --nist-pred-adapter-prefix /data/zhangxiaofeng/SpectralVec/spectral_encoder_v3/outputs/cache/nist_pred_adapter --hmdb-pred-adapter-prefix /data/zhangxiaofeng/SpectralVec/spectral_encoder_v3/outputs/cache/hmdb_pred_adapter_adapted --output-dir /data/zhangxiaofeng/SpectralVec/spectral_encoder_v3/outputs/indices_e2 --config all --exclude-labels /data/zhangxiaofeng/SpectralVec/spectral_encoder_v3/data/labels_with_split.tsv --exclude-split test --smart-filter --nist-real-meta /data/zhangxiaofeng/SpectralVec/spectral_encoder_v3/outputs/cache/nist20_train_meta.json
+    python build_multi_index.py --nist-real-prefix ${FIST_LEGACY_ROOT}/SpectralVec/spectral_encoder_v3/outputs/cache/nist20_train --nist-pred-raw-prefix ${FIST_LEGACY_ROOT}/SpectralVec/spectral_encoder_v3/outputs/cache/nist_pred_raw --nist-pred-adapter-prefix ${FIST_LEGACY_ROOT}/SpectralVec/spectral_encoder_v3/outputs/cache/nist_pred_adapter --hmdb-pred-adapter-prefix ${FIST_LEGACY_ROOT}/SpectralVec/spectral_encoder_v3/outputs/cache/hmdb_pred_adapter_adapted --output-dir ${FIST_LEGACY_ROOT}/SpectralVec/spectral_encoder_v3/outputs/indices_e2 --config all --exclude-labels ${FIST_LEGACY_ROOT}/SpectralVec/spectral_encoder_v3/data/labels_with_split.tsv --exclude-split test --smart-filter --nist-real-meta ${FIST_LEGACY_ROOT}/SpectralVec/spectral_encoder_v3/outputs/cache/nist20_train_meta.json
 """
 
 

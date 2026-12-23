@@ -1,7 +1,8 @@
+import fist_paths as _fp
 import pickle,json,numpy as np,pandas as pd,collections,os
 from rdkit import Chem
 from rdkit import RDLogger; RDLogger.DisableLog('rdApp.*')
-G='/mnt/e/zxf/realms_test/gastric'
+G=_fp.ZXF_ROOT + '/realms_test/gastric'
 d=pickle.load(open(G+'/gastric_parsed.pkl','rb')); cache=json.load(open(G+'/panel_structure_cache.json',encoding='utf-8'))
 names={'POS':d['n_pos'],'NEG':d['n_neg']}; z=np.load(G+'/migration_perquery.npz')
 agg=collections.defaultdict(lambda:{'n':0,'covered':0,'top1':0,'nc':0,'nwrong_sum':0,'pol':set(),'ions':set()})
@@ -31,5 +32,5 @@ def rationale(r):
  if r.mean_wrong_candidates_covered>=100: x.append('crowded window ≥100 wrong')
  return '; '.join(x)
 short['rationale']=short.apply(rationale,axis=1)
-out='/mnt/e/zxf/标准品验证候选_前100.csv'; short.to_csv(out,index=False,encoding='utf-8-sig')
+out=_fp.ZXF_ROOT + '/标准品验证候选_前100.csv'; short.to_csv(out,index=False,encoding='utf-8-sig')
 print('wrote',out,'n',len(short)); print(short.head(20)[['rank','compound','has_POS','has_NEG','n_queries','conditional_top1','mean_wrong_candidates_covered','same_formula_compounds_in_panel','priority_score']].to_string(index=False)); print('both',int(short.both_pol.sum()),'isomers',int((short.same_formula_compounds_in_panel>=2).sum()))

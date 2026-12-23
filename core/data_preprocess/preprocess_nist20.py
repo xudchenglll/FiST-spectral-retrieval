@@ -1,3 +1,4 @@
+import fist_paths as _fp
 """
 preprocess_nist20.py - NIST20 MS/MS数据预处理主脚本
 
@@ -9,7 +10,7 @@ preprocess_nist20.py - NIST20 MS/MS数据预处理主脚本
 5. 输出HDF5和labels.tsv
 
 使用方法:
-    python preprocess_nist20.py --input-file /data/zhangxiaofeng/FragRAG/data/raw/nist20/hr_msms_nist.SDF --output-dir /data/zhangxiaofeng/SpectralVec/spectral_encoder_v3/data --workers 32
+    python preprocess_nist20.py --input-file ${FIST_LEGACY_ROOT}/FragRAG/data/raw/nist20/hr_msms_nist.SDF --output-dir ${FIST_LEGACY_ROOT}/SpectralVec/spectral_encoder_v3/data --workers 32
 """
 
 import sys
@@ -447,13 +448,13 @@ def main():
     parser.add_argument(
         "--input-file",
         type=str,
-        default="/data/zhangxiaofeng/FragRAG/data/raw/nist20/hr_msms_nist.SDF",
+        default=_fp.LEGACY_ROOT + '/FragRAG/data/raw/nist20/hr_msms_nist.SDF',
         help="Input NIST20 SDF file path",
     )
     parser.add_argument(
         "--output-dir",
         type=str,
-        default="/data/zhangxiaofeng/SpectralVec/spectral_encoder_v3/data",
+        default=_fp.LEGACY_ROOT + '/SpectralVec/spectral_encoder_v3/data',
         help="Output directory path",
     )
     parser.add_argument(

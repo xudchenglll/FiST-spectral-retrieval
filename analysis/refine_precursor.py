@@ -1,3 +1,4 @@
+import fist_paths as _fp
 """用 MS1 精确质量细化 MS2 的整数前体。"""
 import base64
 import glob
@@ -9,8 +10,8 @@ import xml.etree.ElementTree as ET
 
 import numpy as np
 
-MS1 = "/mnt/e/zxf/realms_test/ms1"
-MS2 = "/mnt/e/zxf/realms_test/mgf"
+MS1 = _fp.ZXF_ROOT + '/realms_test/ms1'
+MS2 = _fp.ZXF_ROOT + '/realms_test/mgf'
 NS = "{http://psi.hupo.org/ms/mzml}"
 TOL_Da = 0.05
 
@@ -123,6 +124,6 @@ for f1 in sorted(glob.glob(os.path.join(MS1, "*.mzML"))):
 refined = [{"file": r["file"], "group": r["group"], "rt": r["rt"],
             "pep_int": r["pep"], "pep_refined": r["pep_refined"], "pk": r["pk"]}
            for r in results if r.get("pep_refined")]
-json.dump(refined, open("/mnt/e/zxf/realms_test/ms2_refined.json", "w"))
+json.dump(refined, open(_fp.ZXF_ROOT + '/realms_test/ms2_refined.json', "w"))
 n = len(results); nh = sum(1 for r in results if r.get("pep_refined"))
 print(f"\n合计 MS2={n} 细化成功={nh} ({nh/max(n,1)*100:.1f}%)")

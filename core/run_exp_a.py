@@ -1,3 +1,4 @@
+import fist_paths as _fp
 """
 run_exp_a.py - Exp-A: 主实验 — PiST vs 基线方法的检索性能对比
 
@@ -19,19 +20,19 @@ run_exp_a.py - Exp-A: 主实验 — PiST vs 基线方法的检索性能对比
 
 使用方法:
     # 评估所有方法 (自检索模式)
-    python run_exp_a.py --checkpoint /data/zhangxiaofeng/SpectralVec/spectral_encoder_v3/experiments/pist_v2/best.pt --hdf5 /data/zhangxiaofeng/SpectralVec/spectral_encoder_v3/data/nist20_processed.hdf5 --labels /data/zhangxiaofeng/SpectralVec/spectral_encoder_v3/data/labels_with_split.tsv --output-dir /data/zhangxiaofeng/SpectralVec/spectral_encoder_v3/experiments/exp_a --methods pist,binned_cosine,modified_cosine,spec2vec,ms2deepscore
+    python run_exp_a.py --checkpoint ${FIST_LEGACY_ROOT}/SpectralVec/spectral_encoder_v3/experiments/pist_v2/best.pt --hdf5 ${FIST_LEGACY_ROOT}/SpectralVec/spectral_encoder_v3/data/nist20_processed.hdf5 --labels ${FIST_LEGACY_ROOT}/SpectralVec/spectral_encoder_v3/data/labels_with_split.tsv --output-dir ${FIST_LEGACY_ROOT}/SpectralVec/spectral_encoder_v3/experiments/exp_a --methods pist,binned_cosine,modified_cosine,spec2vec,ms2deepscore
 
     # 跨集检索模式 (query=test, gallery=train)
     python run_exp_a.py \\
-        --checkpoint /data/zhangxiaofeng/SpectralVec/spectral_encoder_v3/experiments/pist_v2/best.pt \\
-        --hdf5 /data/zhangxiaofeng/SpectralVec/spectral_encoder_v3/data/nist20_processed.hdf5 \\
-        --labels /data/zhangxiaofeng/SpectralVec/spectral_encoder_v3/data/labels_with_split.tsv \\
+        --checkpoint ${FIST_LEGACY_ROOT}/SpectralVec/spectral_encoder_v3/experiments/pist_v2/best.pt \\
+        --hdf5 ${FIST_LEGACY_ROOT}/SpectralVec/spectral_encoder_v3/data/nist20_processed.hdf5 \\
+        --labels ${FIST_LEGACY_ROOT}/SpectralVec/spectral_encoder_v3/data/labels_with_split.tsv \\
         --output-dir ./experiments/exp_a_cross \\
         --query-split test --gallery-split train \\
         --methods pist,binned_cosine,spec2vec,ms2deepscore
 
     # 仅评估 MS2DeepScore (自检索)
-    python run_exp_a.py --checkpoint /data/zhangxiaofeng/SpectralVec/spectral_encoder_v3/experiments/pist_v2/best.pt --hdf5 /data/zhangxiaofeng/SpectralVec/spectral_encoder_v3/data/nist20_processed.hdf5 --labels /data/zhangxiaofeng/SpectralVec/spectral_encoder_v3/data/labels_with_split.tsv --output-dir /data/zhangxiaofeng/SpectralVec/spectral_encoder_v3/experiments/exp_a_ms2deepscore --methods ms2deepscore
+    python run_exp_a.py --checkpoint ${FIST_LEGACY_ROOT}/SpectralVec/spectral_encoder_v3/experiments/pist_v2/best.pt --hdf5 ${FIST_LEGACY_ROOT}/SpectralVec/spectral_encoder_v3/data/nist20_processed.hdf5 --labels ${FIST_LEGACY_ROOT}/SpectralVec/spectral_encoder_v3/data/labels_with_split.tsv --output-dir ${FIST_LEGACY_ROOT}/SpectralVec/spectral_encoder_v3/experiments/exp_a_ms2deepscore --methods ms2deepscore
 """
 
 
@@ -193,10 +194,10 @@ BINNED_MAX_MZ = 1500.0
 BINNED_BIN_SIZE = 0.1
 BINNED_NUM_BINS = int((BINNED_MAX_MZ - BINNED_MIN_MZ) / BINNED_BIN_SIZE)
 
-DEFAULT_SPEC2VEC_MODEL = "/data/zhangxiaofeng/SpectralVec/spectral_encoder_v3/spec2vec/spec2vec_AllPositive_ratio05_filtered_201101_iter_15.model"
+DEFAULT_SPEC2VEC_MODEL = _fp.LEGACY_ROOT + '/SpectralVec/spectral_encoder_v3/spec2vec/spec2vec_AllPositive_ratio05_filtered_201101_iter_15.model'
 # MS2DeepScore 0.3.1 需要 .hdf5 格式 (Keras 模型)
-# DEFAULT_MS2DS_MODEL = "/data/zhangxiaofeng/SpectralVec/spectral_encoder_v3/ms2deepscore/ms2deepscore_model.hdf5"
-DEFAULT_MS2DS_MODEL = "/data/zhangxiaofeng/SpectralVec/spectral_encoder_v3/ms2deepscore/ms2deepscore_model.pt"
+# DEFAULT_MS2DS_MODEL = "${FIST_LEGACY_ROOT}/SpectralVec/spectral_encoder_v3/ms2deepscore/ms2deepscore_model.hdf5"
+DEFAULT_MS2DS_MODEL = _fp.LEGACY_ROOT + '/SpectralVec/spectral_encoder_v3/ms2deepscore/ms2deepscore_model.pt'
 
 # =============================================================================
 # 1. 数据加载工具

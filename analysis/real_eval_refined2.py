@@ -1,22 +1,23 @@
+import fist_paths as _fp
 """细化前体版评测（排序质量 + 二分查找候选，向量化，避免大矩阵）。"""
 import json, sys
 import numpy as np
 import pandas as pd
 import torch
 
-sys.path.insert(0, "/home/xdc/repro/03_Code")
+sys.path.insert(0, _fp.REPRO_ROOT + '/03_Code')
 from config import ADDUCT_MAPPING, INSTRUMENT_MAPPING
 from cache_embeddings import spectra_to_pist_input, collate_raw_spectra, load_pist_model
 from train_adapter import BottleneckAdapter
 
-B = "/home/xdc/repro/bench"
+B = _fp.REPRO_ROOT + '/bench'
 dev = "cuda"
 PPM = 10.0
 PROTON = 1.007276466
 
-ref = json.load(open("/mnt/e/zxf/realms_test/ms2_refined.json"))
+ref = json.load(open(_fp.ZXF_ROOT + '/realms_test/ms2_refined.json'))
 print("细化谱数:", len(ref), flush=True)
-model = load_pist_model("/home/xdc/repro/weights/pist_v2_best.pt", dev)
+model = load_pist_model(_fp.REPRO_ROOT + '/weights/pist_v2_best.pt', dev)
 
 inputs = []
 for r in ref:

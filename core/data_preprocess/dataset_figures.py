@@ -1,3 +1,4 @@
+import fist_paths as _fp
 """
 dataset_figures.py - Thesis Section 2.1.2 Dataset Visualization
 
@@ -218,7 +219,7 @@ def figure5_combined_scale(output_dir):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Generate dataset figures for thesis")
-    parser.add_argument('--output-dir', type=str, default='/data/zhangxiaofeng/SpectralVec/spectral_encoder_v3/data_preprocess/figures',
+    parser.add_argument('--output-dir', type=str, default=_fp.LEGACY_ROOT + '/SpectralVec/spectral_encoder_v3/data_preprocess/figures',
                         help='Output directory for figures')
     args = parser.parse_args()
 

@@ -1,3 +1,4 @@
+import fist_paths as _fp
 """MoNA 对胃癌面板与 NIST20 测试集的覆盖增量。"""
 import json
 import pickle
@@ -5,12 +6,12 @@ import pickle
 import numpy as np
 import pandas as pd
 
-B = "/home/xdc/repro/bench"
-MB = "/mnt/e/zxf/realms_test/massbank"
-GL = "/mnt/e/zxf/realms_test/gnps_lib"
-G = "/mnt/e/zxf/realms_test/gastric"
+B = _fp.REPRO_ROOT + '/bench'
+MB = _fp.ZXF_ROOT + '/realms_test/massbank'
+GL = _fp.ZXF_ROOT + '/realms_test/gnps_lib'
+G = _fp.ZXF_ROOT + '/realms_test/gastric'
 
-z = np.load("/mnt/e/zxf/realms_test/mona/mona_emb.npz", allow_pickle=True)
+z = np.load(_fp.ZXF_ROOT + '/realms_test/mona/mona_emb.npz', allow_pickle=True)
 ik_mo = set(z["keys"].astype(str))
 print("MoNA 化合物:", len(ik_mo))
 

@@ -1,3 +1,4 @@
+import fist_paths as _fp
 """按原文数据量口径重算分箱余弦：每个化合物的预测谱 vs 其全部实验谱。"""
 import h5py, json
 import numpy as np
@@ -6,10 +7,10 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-H5 = "/home/xdc/repro/data/nist20_processed.hdf5"
-PRED = "/home/xdc/repro/bench/pred_full/preds.hdf5"
-LAB = "/home/xdc/repro/bench/labels_full.tsv"
-FIG = "/mnt/e/zxf/thesis_extract/figures"
+H5 = _fp.REPRO_ROOT + '/data/nist20_processed.hdf5'
+PRED = _fp.REPRO_ROOT + '/bench/pred_full/preds.hdf5'
+LAB = _fp.REPRO_ROOT + '/bench/labels_full.tsv'
+FIG = _fp.ZXF_ROOT + '/thesis_extract/figures'
 
 def binned(mz, it, tol=0.1):
     b = np.floor(mz / tol).astype(np.int64)
@@ -75,10 +76,10 @@ with h5py.File(H5, "r") as f:
 
 cos = np.array(cos)
 print(f"配对 {len(cos):,} | 均值 {cos.mean():.4f} | 中位 {np.median(cos):.4f} | <0.3 {(cos<0.3).mean()*100:.1f}%", flush=True)
-np.savez("/home/xdc/repro/bench/binned_cos_full.npz", cos=cos)
+np.savez(_fp.REPRO_ROOT + '/bench/binned_cos_full.npz', cos=cos)
 json.dump(dict(n=int(len(cos)), mean=float(cos.mean()), median=float(np.median(cos)),
                lt03=float((cos < 0.3).mean())),
-          open("/home/xdc/repro/bench/binned_cos_full.json", "w"), indent=2)
+          open(_fp.REPRO_ROOT + '/bench/binned_cos_full.json', "w"), indent=2)
 
 plt.rcParams.update({"font.size": 9, "axes.linewidth": 0.8, "figure.dpi": 300,
                      "axes.spines.top": False, "axes.spines.right": False})

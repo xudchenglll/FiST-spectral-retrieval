@@ -1,3 +1,4 @@
+import fist_paths as _fp
 """加入 MoNA 后的检索评估：胃癌（POS/NEG）与 NIST20 测试集（逐源候选搜索，避开整体拼接的内存峰值）。"""
 import json
 import pickle
@@ -6,11 +7,11 @@ import time
 import numpy as np
 import pandas as pd
 
-B = "/home/xdc/repro/bench"
-MB = "/mnt/e/zxf/realms_test/massbank"
-GL = "/mnt/e/zxf/realms_test/gnps_lib"
-G = "/mnt/e/zxf/realms_test/gastric"
-IDX = "/mnt/e/zxf/NIST20_MSMS_Retrieval_Repro/05_Predicted_Spectra_and_Index/Unified_Vector_Index"
+B = _fp.REPRO_ROOT + '/bench'
+MB = _fp.ZXF_ROOT + '/realms_test/massbank'
+GL = _fp.ZXF_ROOT + '/realms_test/gnps_lib'
+G = _fp.ZXF_ROOT + '/realms_test/gastric'
+IDX = _fp.ZXF_ROOT + '/NIST20_MSMS_Retrieval_Repro/05_Predicted_Spectra_and_Index/Unified_Vector_Index'
 PPM = 10.0
 P = 1.007276466
 D = {"[M+H]+": P, "[M-H]-": -P, "[M+Na]+": 22.989218, "[M+K]+": 38.963158,
@@ -29,7 +30,7 @@ zg = np.load(f"{GL}/gnps_emb.npz", allow_pickle=True)
 E2, ik2, p2 = zg["E"].astype(np.float32), zg["keys"].astype(str), zg["prec"].astype(np.float64)
 zm = np.load(f"{MB}/massbank_emb3.npz", allow_pickle=True)
 E3, ik3, p3 = zm["E"].astype(np.float32), zm["keys"].astype(str), zm["prec"].astype(np.float64)
-zmo = np.load("/mnt/e/zxf/realms_test/mona/mona_emb.npz", allow_pickle=True)
+zmo = np.load(_fp.ZXF_ROOT + '/realms_test/mona/mona_emb.npz', allow_pickle=True)
 E4, ik4, p4 = zmo["E"].astype(np.float32), zmo["keys"].astype(str), zmo["prec"].astype(np.float64)
 
 SOURCES = []

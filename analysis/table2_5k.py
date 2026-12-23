@@ -1,9 +1,10 @@
+import fist_paths as _fp
 """按原文数据量（5,000 对）重算表 2：MMD、配对余弦、质量匹配对照。"""
 import json
 import numpy as np
 import torch
 
-B = "/home/xdc/repro/bench"
+B = _fp.REPRO_ROOT + '/bench'
 dev = "cuda" if torch.cuda.is_available() else "cpu"
 torch.manual_seed(42); np.random.seed(42)
 

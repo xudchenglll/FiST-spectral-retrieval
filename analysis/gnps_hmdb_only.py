@@ -1,3 +1,4 @@
+import fist_paths as _fp
 """仅计算 GNPS 查询集在 NIST20+MassBank+HMDB 库上的 R@1（单独进程，降低峰值内存）。"""
 import json
 import pickle
@@ -5,9 +6,9 @@ import pickle
 import numpy as np
 import pandas as pd
 
-B = "/home/xdc/repro/bench"
-MB = "/mnt/e/zxf/realms_test/massbank"
-IDX = "/mnt/e/zxf/NIST20_MSMS_Retrieval_Repro/05_Predicted_Spectra_and_Index/Unified_Vector_Index"
+B = _fp.REPRO_ROOT + '/bench'
+MB = _fp.ZXF_ROOT + '/realms_test/massbank'
+IDX = _fp.ZXF_ROOT + '/NIST20_MSMS_Retrieval_Repro/05_Predicted_Spectra_and_Index/Unified_Vector_Index'
 PPM = 10.0
 
 rows = json.load(open(f"{B}/gnps_rows.json"))
@@ -64,5 +65,5 @@ for i in range(len(E_q)):
 
 r = {"lib": "+HMDB", "n": n, "R@1": top1 / n, "R@5": top5 / n}
 print(json.dumps(r), flush=True)
-json.dump([r], open("/mnt/e/zxf/realms_test/gastric/gnps_hmdb_only.json", "w"), indent=1)
+json.dump([r], open(_fp.ZXF_ROOT + '/realms_test/gastric/gnps_hmdb_only.json', "w"), indent=1)
 print("DONE", flush=True)

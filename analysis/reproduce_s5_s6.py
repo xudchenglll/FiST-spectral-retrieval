@@ -1,3 +1,4 @@
+import fist_paths as _fp
 """复现补充图 S5/S6（标题改为 FiST）。"""
 import sys
 from collections import defaultdict
@@ -12,14 +13,14 @@ from matplotlib.lines import Line2D
 from sklearn.decomposition import PCA
 import umap
 
-sys.path.insert(0, "/home/xdc/repro/03_Code")
+sys.path.insert(0, _fp.REPRO_ROOT + '/03_Code')
 from cache_embeddings import spectra_to_pist_input, collate_raw_spectra, load_pist_model
 
-H5 = "/home/xdc/repro/data/nist20_processed.hdf5"
-B = "/home/xdc/repro/bench"
+H5 = _fp.REPRO_ROOT + '/data/nist20_processed.hdf5'
+B = _fp.REPRO_ROOT + '/bench'
 dev = "cuda"
-OUT5 = "/mnt/e/zxf/figs/S5_fixed.png"
-OUT6 = "/mnt/e/zxf/figs/S6_fixed.png"
+OUT5 = _fp.ZXF_ROOT + '/figs/S5_fixed.png'
+OUT6 = _fp.ZXF_ROOT + '/figs/S6_fixed.png'
 
 z = np.load(f"{B}/E_q_meta.npz", allow_pickle=True)
 test_compounds = set(z["truth"].astype(str).tolist())
@@ -37,7 +38,7 @@ mask = np.array([k in test_compounds for k in iks])
 idx_all = np.where(mask & (npeak >= 5))[0]
 print("测试集化合物样品数:", len(idx_all), flush=True)
 
-model = load_pist_model("/home/xdc/repro/weights/pist_v2_best.pt", dev)
+model = load_pist_model(_fp.REPRO_ROOT + '/weights/pist_v2_best.pt', dev)
 
 
 def load_peaks(i):

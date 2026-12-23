@@ -1,3 +1,4 @@
+import fist_paths as _fp
 """补一个点：NIST20 + HMDB 校准预测谱（不含 GNPS）的胃癌 R@1 与面板覆盖。"""
 import json
 import pickle
@@ -5,9 +6,9 @@ import pickle
 import numpy as np
 import pandas as pd
 
-IDX = "/mnt/e/zxf/NIST20_MSMS_Retrieval_Repro/05_Predicted_Spectra_and_Index/Unified_Vector_Index"
-B = "/home/xdc/repro/bench"
-G = "/mnt/e/zxf/realms_test/gastric"
+IDX = _fp.ZXF_ROOT + '/NIST20_MSMS_Retrieval_Repro/05_Predicted_Spectra_and_Index/Unified_Vector_Index'
+B = _fp.REPRO_ROOT + '/bench'
+G = _fp.ZXF_ROOT + '/realms_test/gastric'
 PPM = 10.0
 
 data = pickle.load(open(f"{G}/gastric_parsed.pkl", "rb"))

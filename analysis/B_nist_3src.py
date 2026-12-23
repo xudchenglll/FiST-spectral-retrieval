@@ -1,3 +1,4 @@
+import fist_paths as _fp
 """B：NIST20 测试集在三源实验库（NIST20+GNPS+MassBank）上的评估。"""
 import json
 import pickle
@@ -5,10 +6,10 @@ import pickle
 import numpy as np
 import pandas as pd
 
-IDX = "/mnt/e/zxf/NIST20_MSMS_Retrieval_Repro/05_Predicted_Spectra_and_Index/Unified_Vector_Index"
-B = "/home/xdc/repro/bench"
-GL = "/mnt/e/zxf/realms_test/gnps_lib"
-MB = "/mnt/e/zxf/realms_test/massbank"
+IDX = _fp.ZXF_ROOT + '/NIST20_MSMS_Retrieval_Repro/05_Predicted_Spectra_and_Index/Unified_Vector_Index'
+B = _fp.REPRO_ROOT + '/bench'
+GL = _fp.ZXF_ROOT + '/realms_test/gnps_lib'
+MB = _fp.ZXF_ROOT + '/realms_test/massbank'
 PPM = 10.0
 P = 1.007276466
 D = {"[M+H]+": P, "[M-H]-": -P, "[M+Na]+": 22.989218, "[M+K]+": 38.963158,
@@ -79,4 +80,4 @@ for i in range(len(E_q)):
 out = {"config": "NIST20+GNPS+MassBank", "n": n, "R@1": top1 / n,
        "R@5": top5 / n, "MRR": rr / n}
 print(json.dumps(out), flush=True)
-json.dump([out], open("/mnt/e/zxf/realms_test/gastric/B_nist_3src.json", "w"), indent=1)
+json.dump([out], open(_fp.ZXF_ROOT + '/realms_test/gastric/B_nist_3src.json', "w"), indent=1)

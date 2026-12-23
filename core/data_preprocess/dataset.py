@@ -10,8 +10,8 @@ dataset.py - PyTorch Dataset类
     from dataset import NIST20Dataset, collate_fn
     
     dataset = NIST20Dataset(
-        hdf5_path="/data/zhangxiaofeng/SpectralVec/spectral_encoder_v3/data/nist20_processed.hdf5",
-        labels_path="/data/zhangxiaofeng/SpectralVec/spectral_encoder_v3/data/labels_with_split.tsv",
+        hdf5_path="${FIST_LEGACY_ROOT}/SpectralVec/spectral_encoder_v3/data/nist20_processed.hdf5",
+        labels_path="${FIST_LEGACY_ROOT}/SpectralVec/spectral_encoder_v3/data/labels_with_split.tsv",
         split="train",
     )
     

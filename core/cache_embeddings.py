@@ -5,7 +5,7 @@ cache_embeddings.py - 离线提取 PiST 嵌入并缓存
 按 SMILES 配对后保存为 .npz 文件，供 Adapter 训练/评估使用。
 
 使用方法:
-    python cache_embeddings.py --pist-checkpoint /data/zhangxiaofeng/SpectralVec/spectral_encoder_v3/experiments/pist_v2/best.pt --real-jsonl /data/zhangxiaofeng/SpectralVec_v2/data/cleaned/cleaned_filtered.jsonl --split-indices /data/zhangxiaofeng/SpectralVec_v2/data/data_analysis/data_split_indices_threshold3.json --predicted-hdf5 /data/zhangxiaofeng/SpectralVec/spectral_encoder_v2/predicted_spectra/train/preds.hdf5 /data/zhangxiaofeng/SpectralVec/spectral_encoder_v2/predicted_spectra/val/preds.hdf5 /data/zhangxiaofeng/SpectralVec/spectral_encoder_v2/predicted_spectra/test/preds.hdf5 --output-dir /data/zhangxiaofeng/SpectralVec/spectral_encoder_v3/experiments/ch4_domain_gap/cache
+    python cache_embeddings.py --pist-checkpoint ${FIST_LEGACY_ROOT}/SpectralVec/spectral_encoder_v3/experiments/pist_v2/best.pt --real-jsonl ${FIST_LEGACY_ROOT}/SpectralVec_v2/data/cleaned/cleaned_filtered.jsonl --split-indices ${FIST_LEGACY_ROOT}/SpectralVec_v2/data/data_analysis/data_split_indices_threshold3.json --predicted-hdf5 ${FIST_LEGACY_ROOT}/SpectralVec/spectral_encoder_v2/predicted_spectra/train/preds.hdf5 ${FIST_LEGACY_ROOT}/SpectralVec/spectral_encoder_v2/predicted_spectra/val/preds.hdf5 ${FIST_LEGACY_ROOT}/SpectralVec/spectral_encoder_v2/predicted_spectra/test/preds.hdf5 --output-dir ${FIST_LEGACY_ROOT}/SpectralVec/spectral_encoder_v3/experiments/ch4_domain_gap/cache
 """
 
 import os

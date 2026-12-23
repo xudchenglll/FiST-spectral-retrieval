@@ -1,9 +1,10 @@
+import fist_paths as _fp
 """统计 4 组真实 LC-MS/MS 数据的 MS2 谱质量。"""
 import glob, os, re
 import numpy as np
 import collections
 
-D = "/mnt/e/zxf/realms_test/mgf"
+D = _fp.ZXF_ROOT + '/realms_test/mgf'
 files = sorted(glob.glob(os.path.join(D, "*.mgf")))
 print("MGF 文件数:", len(files))
 

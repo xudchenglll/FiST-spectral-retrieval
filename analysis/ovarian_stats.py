@@ -1,7 +1,8 @@
+import fist_paths as _fp
 import re, glob, os
 import numpy as np
 
-D = "/mnt/e/zxf/卵巢癌 RAW DATA/卵巢癌 RAW DATA"
+D = _fp.ZXF_ROOT + '/卵巢癌 RAW DATA/卵巢癌 RAW DATA'
 files = sorted(glob.glob(os.path.join(D, "*.mgf")))
 allpk, precs, zeros = [], [], 0
 for fp in files:

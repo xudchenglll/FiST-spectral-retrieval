@@ -1,15 +1,16 @@
+import fist_paths as _fp
 """MoNA 与现有实验层的重叠与增量。"""
 import json
 import pickle
 
 import numpy as np
 
-B = "/home/xdc/repro/bench"
-MB = "/mnt/e/zxf/realms_test/massbank"
-GL = "/mnt/e/zxf/realms_test/gnps_lib"
-G = "/mnt/e/zxf/realms_test/gastric"
+B = _fp.REPRO_ROOT + '/bench'
+MB = _fp.ZXF_ROOT + '/realms_test/massbank'
+GL = _fp.ZXF_ROOT + '/realms_test/gnps_lib'
+G = _fp.ZXF_ROOT + '/realms_test/gastric'
 
-z = np.load("/mnt/e/zxf/realms_test/mona/mona_ms2.npz", allow_pickle=True)
+z = np.load(_fp.ZXF_ROOT + '/realms_test/mona/mona_ms2.npz', allow_pickle=True)
 keys = z["key"].astype(str)
 print("MoNA MS2 谱:", len(keys), "| 化合物:", len(set(keys)))
 print("CE 缺失比例:", float(np.isnan(z["ce"]).mean()))

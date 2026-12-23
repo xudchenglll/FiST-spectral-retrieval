@@ -1,8 +1,9 @@
+import fist_paths as _fp
 """NIST20 test leave-one-out with +/-10 ppm precursor prefilter (eligible n expected 26,182): instrument and CE strata, plus restricted cross-instrument retrieval."""
 import numpy as np, pandas as pd, json, time
-B='/home/xdc/repro/bench'; t0=time.time()
+B=_fp.REPRO_ROOT + '/bench'; t0=time.time()
 E=np.load(f'{B}/E_q_test.npy').astype(np.float32); E/=(np.linalg.norm(E,axis=1,keepdims=True)+1e-8)
-lab=pd.read_csv('/mnt/e/zxf/NIST20_MSMS_Retrieval_Repro/02_Processed_Data/labels_with_split.tsv',sep='\t',usecols=['spec_id','split','instrument','collision_energy','inchikey_2d'])
+lab=pd.read_csv(_fp.ZXF_ROOT + '/NIST20_MSMS_Retrieval_Repro/02_Processed_Data/labels_with_split.tsv',sep='\t',usecols=['spec_id','split','instrument','collision_energy','inchikey_2d'])
 te=lab[lab.split=='test'].reset_index(drop=True); truth=te.inchikey_2d.astype(str).values; instr=te.instrument.astype(str).values; ce=te.collision_energy.values.astype(float)
 z=np.load(f'{B}/E_q_meta.npz',allow_pickle=True); prec=z['prec'].astype(np.float64); assert np.mean(truth==z['truth'].astype(str))==1
 N=len(E); top1=np.zeros(N,bool); top5=np.zeros(N,bool); eligible=np.zeros(N,bool)

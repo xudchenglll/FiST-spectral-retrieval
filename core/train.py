@@ -11,7 +11,7 @@ train.py - PiST v2 训练脚本
 7. 模型检查点保存
 
 使用方法:
-    python train.py --hdf5 /data/zhangxiaofeng/SpectralVec/spectral_encoder_v3/data/nist20_processed.hdf5 --labels /data/zhangxiaofeng/SpectralVec/spectral_encoder_v3/data/labels_with_split.tsv --output-dir /data/zhangxiaofeng/SpectralVec/spectral_encoder_v3/experiments/pist_v2 --epochs 100 --batch-size 256
+    python train.py --hdf5 ${FIST_LEGACY_ROOT}/SpectralVec/spectral_encoder_v3/data/nist20_processed.hdf5 --labels ${FIST_LEGACY_ROOT}/SpectralVec/spectral_encoder_v3/data/labels_with_split.tsv --output-dir ${FIST_LEGACY_ROOT}/SpectralVec/spectral_encoder_v3/experiments/pist_v2 --epochs 100 --batch-size 256
 """
 
 import os

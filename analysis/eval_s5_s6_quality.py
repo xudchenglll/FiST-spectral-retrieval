@@ -1,10 +1,11 @@
+import fist_paths as _fp
 """量化评估 S5/S6 图所示结论：轮廓系数、跨 CE 一致性、1-NN 判别准确率。"""
 import numpy as np
 from sklearn.metrics import silhouette_score
 from sklearn.preprocessing import normalize
 
-D5 = np.load("/mnt/e/zxf/figs/s56_dense.npz")
-D6 = np.load("/mnt/e/zxf/figs/s6_iso.npz")
+D5 = np.load(_fp.ZXF_ROOT + '/figs/s56_dense.npz')
+D6 = np.load(_fp.ZXF_ROOT + '/figs/s6_iso.npz')
 
 
 def ce_bin(c):

@@ -8,7 +8,7 @@ eval_adapter.py - 评估 Adapter 域对齐效果
     4. PCA + UMAP 可视化 (Before vs After)
 
 使用方法:
-    python eval_adapter.py --cache /data/zhangxiaofeng/SpectralVec/spectral_encoder_v3/experiments/ch4_domain_gap/cache/paired_embeddings.npz --adapter-checkpoint /data/zhangxiaofeng/SpectralVec/spectral_encoder_v3/experiments/ch4_domain_gap/models/best_adapter_bottleneck.pt --output-dir /data/zhangxiaofeng/SpectralVec/spectral_encoder_v3/experiments/ch4_domain_gap/results
+    python eval_adapter.py --cache ${FIST_LEGACY_ROOT}/SpectralVec/spectral_encoder_v3/experiments/ch4_domain_gap/cache/paired_embeddings.npz --adapter-checkpoint ${FIST_LEGACY_ROOT}/SpectralVec/spectral_encoder_v3/experiments/ch4_domain_gap/models/best_adapter_bottleneck.pt --output-dir ${FIST_LEGACY_ROOT}/SpectralVec/spectral_encoder_v3/experiments/ch4_domain_gap/results
 """
 
 

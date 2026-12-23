@@ -1,3 +1,4 @@
+import fist_paths as _fp
 """
 run_exp_b.py - Exp-B: 消融实验
 
@@ -39,7 +40,7 @@ run_exp_b.py - Exp-B: 消融实验
         --epochs 100 --batch-size 256
 
 
-        nohup python run_exp_b.py all --hdf5 /data/zhangxiaofeng/SpectralVec/spectral_encoder_v3/data/nist20_processed.hdf5 --labels /data/zhangxiaofeng/SpectralVec/spectral_encoder_v3/data/labels_with_split.tsv --output-dir /data/zhangxiaofeng/SpectralVec/spectral_encoder_v3/experiments/exp_b --full-checkpoint /data/zhangxiaofeng/SpectralVec/spectral_encoder_v3/experiments/pist_v2/best.pt --epochs 100 --batch-size 256 &
+        nohup python run_exp_b.py all --hdf5 ${FIST_LEGACY_ROOT}/SpectralVec/spectral_encoder_v3/data/nist20_processed.hdf5 --labels ${FIST_LEGACY_ROOT}/SpectralVec/spectral_encoder_v3/data/labels_with_split.tsv --output-dir ${FIST_LEGACY_ROOT}/SpectralVec/spectral_encoder_v3/experiments/exp_b --full-checkpoint ${FIST_LEGACY_ROOT}/SpectralVec/spectral_encoder_v3/experiments/pist_v2/best.pt --epochs 100 --batch-size 256 &
 """
 
 import os
@@ -1067,7 +1068,7 @@ def main():
     common = argparse.ArgumentParser(add_help=False)
     common.add_argument("--hdf5", type=str, required=True)
     common.add_argument("--labels", type=str, required=True)
-    common.add_argument("--output-dir", type=str, default="/data/zhangxiaofeng/SpectralVec/spectral_encoder_v3/experiments/exp_b")
+    common.add_argument("--output-dir", type=str, default=_fp.LEGACY_ROOT + '/SpectralVec/spectral_encoder_v3/experiments/exp_b')
     common.add_argument("--variants", type=str, default="A1,A2,A4")
     common.add_argument("--max-peaks", type=int, default=60)
     common.add_argument("--batch-size", type=int, default=256)

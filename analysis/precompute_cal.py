@@ -1,13 +1,14 @@
+import fist_paths as _fp
 """预计算 HMDB 预测嵌入的校准版本（float16 存盘），供检索时直接查表。"""
 import pickle, sys
 import numpy as np
 import torch
 
-sys.path.insert(0, "/home/xdc/repro/03_Code")
+sys.path.insert(0, _fp.REPRO_ROOT + '/03_Code')
 from train_adapter import BottleneckAdapter
 
-IDX = "/mnt/e/zxf/NIST20_MSMS_Retrieval_Repro/05_Predicted_Spectra_and_Index/Unified_Vector_Index"
-B = "/home/xdc/repro/bench"
+IDX = _fp.ZXF_ROOT + '/NIST20_MSMS_Retrieval_Repro/05_Predicted_Spectra_and_Index/Unified_Vector_Index'
+B = _fp.REPRO_ROOT + '/bench'
 dev = "cuda"
 
 md = pickle.load(open(f"{IDX}/metadata.pkl", "rb"))

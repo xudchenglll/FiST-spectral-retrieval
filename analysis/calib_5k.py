@@ -1,3 +1,4 @@
+import fist_paths as _fp
 """按原文数据量（约 5,000 对）重算校准前后的配对余弦分布。"""
 import json, sys
 import numpy as np
@@ -7,8 +8,8 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-B = "/home/xdc/repro/bench"
-FIG = "/mnt/e/zxf/thesis_extract/figures"
+B = _fp.REPRO_ROOT + '/bench'
+FIG = _fp.ZXF_ROOT + '/thesis_extract/figures'
 dev = "cuda" if torch.cuda.is_available() else "cpu"
 torch.manual_seed(42); np.random.seed(42)
 
@@ -41,7 +42,7 @@ uniq = np.array(sorted(set(keys))); np.random.RandomState(42).shuffle(uniq)
 n_tr = int(len(uniq) * 0.8); tr_ik = set(uniq[:n_tr])
 tr = np.array([k in tr_ik for k in keys])
 
-sys.path.insert(0, "/home/xdc/repro/03_Code")
+sys.path.insert(0, _fp.REPRO_ROOT + '/03_Code')
 from train_adapter import BottleneckAdapter
 ad = BottleneckAdapter(dim=512, bottleneck_dim=64).to(dev)
 opt = torch.optim.Adam(ad.parameters(), lr=1e-3, weight_decay=1e-5)

@@ -1,3 +1,4 @@
+import fist_paths as _fp
 """Windows 端：按论文原图风格绘制 S1/S2。"""
 import numpy as np
 import matplotlib
@@ -7,9 +8,9 @@ import matplotlib.pyplot as plt
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 13,
                      "axes.linewidth": 1.2, "axes.edgecolor": "black"})
 
-D = np.load(r"E:\zxf\figs\s1_s2_data.npz")
-O1 = r"E:\zxf\figs\S1_style.png"
-O2 = r"E:\zxf\figs\S2_style.png"
+D = np.load(_fp.ZXF_ROOT + '/figs/s1_s2_data.npz')
+O1 = _fp.ZXF_ROOT + '/figs/S1_style.png'
+O2 = _fp.ZXF_ROOT + '/figs/S2_style.png'
 
 cos = D["cos"].astype(np.float64)
 mu, med = float(cos.mean()), float(np.median(cos))

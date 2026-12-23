@@ -1,8 +1,9 @@
+import fist_paths as _fp
 import os, json, pickle, time, numpy as np, pandas as pd
 from rdkit import Chem, RDLogger
 from rdkit.Chem import AllChem
 RDLogger.DisableLog('rdApp.*')
-B='/home/xdc/repro/bench'; MB='/mnt/e/zxf/realms_test/massbank'; G='/mnt/e/zxf/realms_test/gastric'
+B=_fp.REPRO_ROOT + '/bench'; MB=_fp.ZXF_ROOT + '/realms_test/massbank'; G=_fp.ZXF_ROOT + '/realms_test/gastric'
 t0=time.time()
 m=pd.read_parquet(f'{B}/meta_a.parquet',columns=['ik14','smiles']).drop_duplicates('ik14')
 print('NIST unique',len(m)); smi={str(k):str(v) for k,v in zip(m.ik14,m.smiles) if isinstance(v,str) and v.strip()}

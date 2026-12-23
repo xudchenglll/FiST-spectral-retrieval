@@ -32,9 +32,21 @@ The full snapshot contains extra packages from the working environment; `require
 
 ## Data and paths
 
-The original data are **not** included in this repository. In particular, NIST 20 is commercially licensed and cannot be redistributed; GNPS, MassBank, MoNA, HMDB and PubChem are public resources listed in the manuscript's Data availability statement. Model checkpoints and large derived embeddings/indices are also omitted from the repository.
+The original data are **not** included in this repository. In particular, NIST 20 is commercially licensed and cannot be redistributed; GNPS, MassBank, MoNA, HMDB and PubChem are public resources listed in the manuscript's Data availability statement. Expected inputs for the core pipeline are `nist20_processed.hdf5`, `labels_with_split.tsv`, `hmdb_processed.hdf5`, `hmdb_labels.tsv` and a trained `best.pt`; the legacy README explains their provenance.
 
-Scripts contain the absolute paths of the original working environment (for example `/home/xdc/repro/...` and `/mnt/e/zxf/...`). Edit the constants at the top of a script to point to your local copies before running it. Expected inputs for the core pipeline are `nist20_processed.hdf5`, `labels_with_split.tsv`, `hmdb_processed.hdf5`, `hmdb_labels.tsv` and a trained `best.pt`; the legacy README explains their provenance.
+### Configure paths (no source edits needed)
+
+All Python entry points import `fist_paths.py` and resolve file locations from environment variables. The original absolute workstation prefixes have been removed from the code. Set the roots for your local copies:
+
+```bash
+export FIST_DATA_ROOT=/path/to/fist_data          # optional parent for all four roots
+export FIST_REPRO_ROOT=$FIST_DATA_ROOT/repro      # bench/, data/, weights/, 03_Code/
+export FIST_ZXF_ROOT=$FIST_DATA_ROOT/zxf          # realms_test/, NIST20_MSMS_Retrieval_Repro/
+export FIST_IHD_ROOT=$FIST_DATA_ROOT/ihdu
+export FIST_LEGACY_ROOT=$FIST_DATA_ROOT/zhangxiaofeng
+```
+
+PowerShell example: `$env:FIST_ZXF_ROOT='D:\fist_data\zxf'`. If unset, roots default to `external_data/{repro,zxf,ihdu,zhangxiaofeng}` under the repository root. `fist_paths.py` is bundled in `core/`, `analysis/` and `core/data_preprocess/`. The precomputed weights and index artifacts are linked in the **Releases** section of this repository (see `docs/REPRODUCIBILITY.md`).
 
 ## Quick start (core pipeline)
 
@@ -84,11 +96,11 @@ Adapter calibration, multi-source index construction, and retrieval evaluation (
 | Latent-space quantification | `analysis/reproduce_s5_s6.py`, `analysis/eval_s5_s6_quality.py` |
 | Domain gap and calibration | `analysis/recompute_gap.py`, `analysis/mmd_5k.py`, `analysis/calib_5k.py`, `analysis/train_eval_full.py` |
 
-The scripts are research code: many contain hard-coded paths, load cached arrays produced by earlier steps, and write JSON/NPZ outputs that are then used by downstream scripts. `docs/ANALYSIS_INDEX.md` gives a one-line purpose for every included script.
+The scripts are research code: they load cached arrays produced by earlier steps and write JSON/NPZ outputs that are then used by downstream scripts. Paths are resolved through `fist_paths.py` and environment variables rather than edited in source. `docs/ANALYSIS_INDEX.md` gives a one-line purpose for every included script.
 
 ### New core-evidence analyses (December 2026)
 
-The controlled candidate-crowding titration, compound-cluster bootstrap, MoNA rescue/crowding decomposition, nested-CV PubChem re-ranking, and instrument/CE stratification scripts are included in `analysis/` and listed at the end of `docs/ANALYSIS_INDEX.md`. They read the same cached FiST embeddings and spectrum tables described above; key intermediates are `migration_perquery.npz`, `mona_mechanism_official_top1.npz`, `E_q_test.npy`, `meta_a.parquet`, `train_real_emb.npy`, `gnps_emb.npz` and `massbank_emb3.npz`. All scripts still need the local path constants adjusted. Output JSON/NPZ files carry the numerical results reported in the revised manuscript; no raw NIST20 data or model weights are redistributed here.
+The controlled candidate-crowding titration, compound-cluster bootstrap, MoNA rescue/crowding decomposition, nested-CV PubChem re-ranking, and instrument/CE stratification scripts are included in `analysis/` and listed at the end of `docs/ANALYSIS_INDEX.md`. They read the same cached FiST embeddings and spectrum tables described above; key intermediates are `migration_perquery.npz`, `mona_mechanism_official_top1.npz`, `E_q_test.npy`, `meta_a.parquet`, `train_real_emb.npy`, `gnps_emb.npz` and `massbank_emb3.npz`. The scripts resolve their roots through `fist_paths.py`; see `docs/REPRODUCIBILITY.md` for the expected inputs, outputs and data layout. Output JSON/NPZ files carry the numerical results reported in the revised manuscript.
 
 ## Notes
 

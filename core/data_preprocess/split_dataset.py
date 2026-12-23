@@ -1,3 +1,4 @@
+import fist_paths as _fp
 """
 split_dataset.py - 基于Scaffold的数据集划分脚本
 
@@ -7,7 +8,7 @@ split_dataset.py - 基于Scaffold的数据集划分脚本
 3. 支持自定义划分比例
 
 使用方法:
-    python split_dataset.py --labels-file /data/zhangxiaofeng/SpectralVec/spectral_encoder_v3/data/labels.tsv --output-dir /data/zhangxiaofeng/SpectralVec/spectral_encoder_v3/data --train-ratio 0.8 --val-ratio 0.1 --test-ratio 0.1
+    python split_dataset.py --labels-file ${FIST_LEGACY_ROOT}/SpectralVec/spectral_encoder_v3/data/labels.tsv --output-dir ${FIST_LEGACY_ROOT}/SpectralVec/spectral_encoder_v3/data --train-ratio 0.8 --val-ratio 0.1 --test-ratio 0.1
 """
 
 import argparse
@@ -142,13 +143,13 @@ def main():
     parser.add_argument(
         "--labels-file",
         type=str,
-        default="/data/zhangxiaofeng/SpectralVec/spectral_encoder_v3/data/labels.tsv",
+        default=_fp.LEGACY_ROOT + '/SpectralVec/spectral_encoder_v3/data/labels.tsv',
         help="Path to labels.tsv file",
     )
     parser.add_argument(
         "--output-dir",
         type=str,
-        default="/data/zhangxiaofeng/SpectralVec/spectral_encoder_v3/data",
+        default=_fp.LEGACY_ROOT + '/SpectralVec/spectral_encoder_v3/data',
         help="Output directory",
     )
     parser.add_argument("--train-ratio", type=float, default=0.8, help="Train ratio")

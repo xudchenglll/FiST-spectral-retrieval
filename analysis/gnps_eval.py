@@ -1,17 +1,18 @@
+import fist_paths as _fp
 """外部验证：GNPS MassBank/LIBRARY（独立实验谱库）在统一索引上的检索精度。"""
 import json, pickle, re, sys
 import numpy as np
 import pandas as pd
 import torch
 
-sys.path.insert(0, "/home/xdc/repro/03_Code")
+sys.path.insert(0, _fp.REPRO_ROOT + '/03_Code')
 from config import ADDUCT_MAPPING, INSTRUMENT_MAPPING
 from cache_embeddings import spectra_to_pist_input, collate_raw_spectra, load_pist_model
 from train_adapter import BottleneckAdapter
 
-IDX = "/mnt/e/zxf/NIST20_MSMS_Retrieval_Repro/05_Predicted_Spectra_and_Index/Unified_Vector_Index"
-LIB = "/mnt/e/zxf/realms_test/gnps"
-B = "/home/xdc/repro/bench"
+IDX = _fp.ZXF_ROOT + '/NIST20_MSMS_Retrieval_Repro/05_Predicted_Spectra_and_Index/Unified_Vector_Index'
+LIB = _fp.ZXF_ROOT + '/realms_test/gnps'
+B = _fp.REPRO_ROOT + '/bench'
 dev = "cuda"
 PPM = 10.0
 
@@ -80,7 +81,7 @@ ik_tr = set(np.load(f"{B}/train_real_ik.npy", allow_pickle=True).astype(str))
 in_train = np.array([k in ik_tr for k in keys])
 print(f"其中属于 NIST20 训练化合物的: {in_train.sum()} / {len(keys)}", flush=True)
 
-model = load_pist_model("/home/xdc/repro/weights/pist_v2_best.pt", dev)
+model = load_pist_model(_fp.REPRO_ROOT + '/weights/pist_v2_best.pt', dev)
 inputs = []
 for r in recs:
     mz = np.asarray(r["mz"], np.float64); it = np.asarray(r["int"], np.float64)

@@ -1,16 +1,17 @@
+import fist_paths as _fp
 """Correct the PubChem re-ranking tuning leak using 5-fold compound-grouped cross-validation.
 Compute top-50 candidate similarity/mass/registration matrices once, then for each held-out fold choose weights on the other folds only.
 """
 import gzip, json, os, sys, time
 import numpy as np, pandas as pd, torch
 from sklearn.model_selection import GroupKFold
-B='/home/xdc/repro/bench'; MEM=10.0; P=1.007276466
+B=_fp.REPRO_ROOT + '/bench'; MEM=10.0; P=1.007276466
 t0=time.time(); dev='cuda' if torch.cuda.is_available() else 'cpu'; print('dev',dev,f'{time.time()-t0:.0f}s',flush=True)
 E_q=np.load(f'{B}/E_q_test.npy'); z=np.load(f'{B}/E_q_meta.npz',allow_pickle=True); truth=z['truth'].astype(str)
 E_tr=np.load(f'{B}/train_real_emb.npy'); ik_tr=np.load(f'{B}/train_real_ik.npy',allow_pickle=True).astype(str)
 E_pred=np.load(f'{B}/scan_pred.npy'); names=np.load(f'{B}/scan_names.npy',allow_pickle=True); ds=np.load(f'{B}/scan_ds.npy',allow_pickle=True)
 te=np.where(ds=='nist20_test')[0]; E_pte,nm_te=E_pred[te],names[te]
-sys.path.insert(0,'/home/xdc/repro/03_Code'); from train_adapter import BottleneckAdapter
+sys.path.insert(0,_fp.REPRO_ROOT + '/03_Code'); from train_adapter import BottleneckAdapter
 ad=BottleneckAdapter(dim=512,bottleneck_dim=64).to(dev); ad.load_state_dict(torch.load(f'{B}/adapter_full_fixed.pt',map_location=dev)); ad.eval()
 with torch.no_grad(): E_cal=ad(torch.from_numpy(E_pte).to(dev)).cpu().numpy()
 E_cal/= (np.linalg.norm(E_cal,axis=1,keepdims=True)+1e-8)

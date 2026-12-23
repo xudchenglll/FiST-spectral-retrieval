@@ -1,3 +1,4 @@
+import fist_paths as _fp
 """膀胱癌：FiST vs ModCos 一致性（复用已细化谱）。"""
 import json
 import pickle
@@ -7,13 +8,13 @@ import h5py
 import numpy as np
 import torch
 
-sys.path.insert(0, "/home/xdc/repro/03_Code")
+sys.path.insert(0, _fp.REPRO_ROOT + '/03_Code')
 from config import ADDUCT_MAPPING, INSTRUMENT_MAPPING
 from cache_embeddings import spectra_to_pist_input, collate_raw_spectra, load_pist_model
 
-IDX = "/mnt/e/zxf/NIST20_MSMS_Retrieval_Repro/05_Predicted_Spectra_and_Index/Unified_Vector_Index"
-H5 = "/home/xdc/repro/data/nist20_processed.hdf5"
-B = "/home/xdc/repro/bench"
+IDX = _fp.ZXF_ROOT + '/NIST20_MSMS_Retrieval_Repro/05_Predicted_Spectra_and_Index/Unified_Vector_Index'
+H5 = _fp.REPRO_ROOT + '/data/nist20_processed.hdf5'
+B = _fp.REPRO_ROOT + '/bench'
 dev = "cuda"
 PPM = 10.0
 SUBSET = 1200
@@ -26,13 +27,13 @@ real_rows = np.where(src == "nist20")[0]
 o = np.argsort(prec[real_rows]); rows_real = real_rows[o]; prec_real = prec[rows_real]
 emb = np.load(f"{IDX}/embeddings.npy", mmap_mode="r")
 
-ref = json.load(open("/mnt/e/zxf/realms_test/ms2_refined.json"))
+ref = json.load(open(_fp.ZXF_ROOT + '/realms_test/ms2_refined.json'))
 print("细化谱:", len(ref), flush=True)
 rng = np.random.RandomState(0)
 idx = rng.choice(len(ref), min(SUBSET, len(ref)), replace=False)
 recs = [ref[i] for i in idx]
 
-model = load_pist_model("/home/xdc/repro/weights/pist_v2_best.pt", dev)
+model = load_pist_model(_fp.REPRO_ROOT + '/weights/pist_v2_best.pt', dev)
 a_id = ADDUCT_MAPPING.get("[M+H]+", 0); i_id = INSTRUMENT_MAPPING.get("HCD", 0)
 buf, outs = [], []
 for r in recs:
@@ -118,5 +119,5 @@ with h5py.File(H5, "r") as f:
 
 res = {"dataset": "bladder", "n": n, "coverage": cov / n, "agree": agree / max(cov, 1)}
 print(json.dumps(res), flush=True)
-json.dump([res], open("/mnt/e/zxf/realms_test/bladder_compare.json", "w"), indent=1)
+json.dump([res], open(_fp.ZXF_ROOT + '/realms_test/bladder_compare.json', "w"), indent=1)
 print("DONE", flush=True)

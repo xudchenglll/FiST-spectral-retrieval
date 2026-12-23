@@ -1,3 +1,4 @@
+import fist_paths as _fp
 """C：覆盖率–精度曲线（逐步加入 GNPS，观察胃癌 R@1 与面板覆盖率）。"""
 import json
 import pickle
@@ -5,10 +6,10 @@ import pickle
 import numpy as np
 import pandas as pd
 
-IDX = "/mnt/e/zxf/NIST20_MSMS_Retrieval_Repro/05_Predicted_Spectra_and_Index/Unified_Vector_Index"
-B = "/home/xdc/repro/bench"
-G = "/mnt/e/zxf/realms_test/gastric"
-GL = "/mnt/e/zxf/realms_test/gnps_lib"
+IDX = _fp.ZXF_ROOT + '/NIST20_MSMS_Retrieval_Repro/05_Predicted_Spectra_and_Index/Unified_Vector_Index'
+B = _fp.REPRO_ROOT + '/bench'
+G = _fp.ZXF_ROOT + '/realms_test/gastric'
+GL = _fp.ZXF_ROOT + '/realms_test/gnps_lib'
 PPM = 10.0
 NQ = 20000
 FRACS = [0.0, 0.25, 0.5, 0.75, 1.0]

@@ -1,9 +1,10 @@
+import fist_paths as _fp
 """Controlled crowding with a traditional baseline (Modified Cosine) and FiST on the same sampled gastric queries.
 Random subsample 500 queries per cell-line/polarity. Correct entries held fixed; retain random fraction f of wrong candidates.
 """
 import json, pickle, time, h5py
 import numpy as np, pandas as pd
-H5='/home/xdc/repro/data/nist20_processed.hdf5'; B='/home/xdc/repro/bench'; G='/mnt/e/zxf/realms_test/gastric'; MB='/mnt/e/zxf/realms_test/massbank'; GL='/mnt/e/zxf/realms_test/gnps_lib'
+H5=_fp.REPRO_ROOT + '/data/nist20_processed.hdf5'; B=_fp.REPRO_ROOT + '/bench'; G=_fp.ZXF_ROOT + '/realms_test/gastric'; MB=_fp.ZXF_ROOT + '/realms_test/massbank'; GL=_fp.ZXF_ROOT + '/realms_test/gnps_lib'
 PPM=10.0; NSUB=500; NBIN=20000; TOL=0.05; t0=time.time(); FR=np.array([0.10,0.25,0.50,0.75,1.00])
 data=pickle.load(open(f'{G}/gastric_parsed.pkl','rb')); store=data['store']; cache=json.load(open(f'{G}/panel_structure_cache.json'))
 mz_pos,n_pos=np.array(data['mz_pos']),data['n_pos']; mz_neg,n_neg=np.array(data['mz_neg']),data['n_neg']

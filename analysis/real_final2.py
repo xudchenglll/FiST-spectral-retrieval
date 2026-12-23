@@ -1,24 +1,25 @@
+import fist_paths as _fp
 """真实数据最终实验：A(实验库) / B(实验+未校准预测) / C(实验+校准预测) + Modified Cosine + McNemar。"""
 import json, pickle, sys
 import numpy as np
 import pandas as pd
 import torch
 
-sys.path.insert(0, "/home/xdc/repro/03_Code")
+sys.path.insert(0, _fp.REPRO_ROOT + '/03_Code')
 from config import ADDUCT_MAPPING, INSTRUMENT_MAPPING
 from cache_embeddings import spectra_to_pist_input, collate_raw_spectra, load_pist_model
 from train_adapter import BottleneckAdapter
 
-IDX = "/mnt/e/zxf/NIST20_MSMS_Retrieval_Repro/05_Predicted_Spectra_and_Index/Unified_Vector_Index"
-B = "/home/xdc/repro/bench"
+IDX = _fp.ZXF_ROOT + '/NIST20_MSMS_Retrieval_Repro/05_Predicted_Spectra_and_Index/Unified_Vector_Index'
+B = _fp.REPRO_ROOT + '/bench'
 dev = "cuda"
 PPM = 10.0
 
-ref = json.load(open("/mnt/e/zxf/realms_test/ms2_refined.json"))
+ref = json.load(open(_fp.ZXF_ROOT + '/realms_test/ms2_refined.json'))
 print("查询谱:", len(ref), flush=True)
 
 # ---------- 查询编码 ----------
-model = load_pist_model("/home/xdc/repro/weights/pist_v2_best.pt", dev)
+model = load_pist_model(_fp.REPRO_ROOT + '/weights/pist_v2_best.pt', dev)
 inputs = []
 for r in ref:
     pk = np.asarray(r["pk"], dtype=np.float64)

@@ -573,7 +573,7 @@ def preprocess_nist20_iceberg(
 
 # =============================================================================
 # CLI 
-#  python preprocess_hmdb_preds.py hmdb --preds-hdf5 /data/zhangxiaofeng/SpectralVec/spectral_encoder_v2/predicted_spectra/hmdb/preds.hdf5 --labels-tsv /data/zhangxiaofeng/SpectralVec/spectral_encoder_v2/iceberg_data/labels_hmdb.tsv --output-hdf5 /data/zhangxiaofeng/SpectralVec/spectral_encoder_v3/data/hmdb_processed.hdf5 --output-labels /data/zhangxiaofeng/SpectralVec/spectral_encoder_v3/data/hmdb_labels.tsv
+#  python preprocess_hmdb_preds.py hmdb --preds-hdf5 ${FIST_LEGACY_ROOT}/SpectralVec/spectral_encoder_v2/predicted_spectra/hmdb/preds.hdf5 --labels-tsv ${FIST_LEGACY_ROOT}/SpectralVec/spectral_encoder_v2/iceberg_data/labels_hmdb.tsv --output-hdf5 ${FIST_LEGACY_ROOT}/SpectralVec/spectral_encoder_v3/data/hmdb_processed.hdf5 --output-labels ${FIST_LEGACY_ROOT}/SpectralVec/spectral_encoder_v3/data/hmdb_labels.tsv
 # =============================================================================
 
 def main():

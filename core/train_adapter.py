@@ -5,7 +5,7 @@ train_adapter.py - 训练 Adapter 网络进行域对齐
 将 ICEBERG 预测谱图嵌入映射到真实谱图嵌入空间。
 
 使用方法:
-    python train_adapter.py --cache /data/zhangxiaofeng/SpectralVec/spectral_encoder_v3/experiments/ch4_domain_gap/cache/paired_embeddings.npz --adapter-type bottleneck --output-dir /data/zhangxiaofeng/SpectralVec/spectral_encoder_v3/experiments/ch4_domain_gap/models
+    python train_adapter.py --cache ${FIST_LEGACY_ROOT}/SpectralVec/spectral_encoder_v3/experiments/ch4_domain_gap/cache/paired_embeddings.npz --adapter-type bottleneck --output-dir ${FIST_LEGACY_ROOT}/SpectralVec/spectral_encoder_v3/experiments/ch4_domain_gap/models
 """
 
 import os

@@ -1,3 +1,4 @@
+import fist_paths as _fp
 """
 dataset_statistics.py - 论文2.1.2节所需的数据集统计脚本
 
@@ -14,8 +15,8 @@ from collections import Counter
 # =====================================================================
 # 路径配置 (根据你的服务器实际路径修改)
 # =====================================================================
-NIST20_LABELS = "/data/zhangxiaofeng/SpectralVec/spectral_encoder_v3/data/labels_with_split.tsv"
-HMDB_LABELS = "/data/zhangxiaofeng/SpectralVec/spectral_encoder_v3/data/hmdb_labels.tsv"
+NIST20_LABELS = _fp.LEGACY_ROOT + '/SpectralVec/spectral_encoder_v3/data/labels_with_split.tsv'
+HMDB_LABELS = _fp.LEGACY_ROOT + '/SpectralVec/spectral_encoder_v3/data/hmdb_labels.tsv'
 
 
 def print_section(title):

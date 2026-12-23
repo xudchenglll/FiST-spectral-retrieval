@@ -1,12 +1,13 @@
+import fist_paths as _fp
 """GNPS 能带来多少实验谱覆盖增量（相对 NIST20 训练集与 HMDB）。"""
 import json
 import pickle
 
 import numpy as np
 
-IDX = "/mnt/e/zxf/NIST20_MSMS_Retrieval_Repro/05_Predicted_Spectra_and_Index/Unified_Vector_Index"
-B = "/home/xdc/repro/bench"
-G = "/mnt/e/zxf/realms_test/gnps"
+IDX = _fp.ZXF_ROOT + '/NIST20_MSMS_Retrieval_Repro/05_Predicted_Spectra_and_Index/Unified_Vector_Index'
+B = _fp.REPRO_ROOT + '/bench'
+G = _fp.ZXF_ROOT + '/realms_test/gnps'
 
 rows = json.load(open(f"{B}/gnps_rows.json"))
 keys = {r["key"] for r in rows if r.get("key")}

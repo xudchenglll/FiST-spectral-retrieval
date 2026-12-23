@@ -1,8 +1,9 @@
+import fist_paths as _fp
 """Controlled crowding over ALL covered queries: hold correct entries fixed, retain a random fraction f of wrong in-window candidates.
 Exact expected top-1 over random subsets: C(k_below,D)/C(nwrong,D); D=round(f*nwrong)."""
 import numpy as np, pandas as pd, pickle, json, time
 from math import lgamma, exp
-B='/home/xdc/repro/bench'; MB='/mnt/e/zxf/realms_test/massbank'; GL='/mnt/e/zxf/realms_test/gnps_lib'; G='/mnt/e/zxf/realms_test/gastric'
+B=_fp.REPRO_ROOT + '/bench'; MB=_fp.ZXF_ROOT + '/realms_test/massbank'; GL=_fp.ZXF_ROOT + '/realms_test/gnps_lib'; G=_fp.ZXF_ROOT + '/realms_test/gastric'
 PPM=10.0; t0=time.time(); rng=np.random.default_rng(20261224)
 meta_a=pd.read_parquet(f'{B}/meta_a.parquet')
 E1=np.load(f'{B}/train_real_emb.npy').astype(np.float32); ik1=np.load(f'{B}/train_real_ik.npy',allow_pickle=True).astype(str); p1=meta_a.precursor_mz.values.astype(np.float64)

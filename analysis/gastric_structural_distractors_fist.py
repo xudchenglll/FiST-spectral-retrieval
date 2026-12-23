@@ -1,10 +1,11 @@
+import fist_paths as _fp
 """Structural-similarity-controlled crowding (FiST): at fixed query and correct entries, draw 10 distractors either from the whole pool or the 10 most/least ECFP4-similar wrong candidates."""
 import numpy as np, pandas as pd, pickle, json, time, math, h5py
 from rdkit import Chem, RDLogger
 from rdkit import DataStructs
 from rdkit.Chem import AllChem
 RDLogger.DisableLog('rdApp.*')
-G='/mnt/e/zxf/realms_test/gastric'; B='/home/xdc/repro/bench'; MB='/mnt/e/zxf/realms_test/massbank'; GL='/mnt/e/zxf/realms_test/gnps_lib'
+G=_fp.ZXF_ROOT + '/realms_test/gastric'; B=_fp.REPRO_ROOT + '/bench'; MB=_fp.ZXF_ROOT + '/realms_test/massbank'; GL=_fp.ZXF_ROOT + '/realms_test/gnps_lib'
 PPM=10.0; NSUB=500; t0=time.time()
 libfp=pickle.load(open(f'{G}/library_fp_ecfp4_2048.pkl','rb'))['fp']
 d=pickle.load(open(f'{G}/gastric_parsed.pkl','rb')); cache=json.load(open(f'{G}/panel_structure_cache.json'))

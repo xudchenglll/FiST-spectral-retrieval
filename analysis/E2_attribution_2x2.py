@@ -1,9 +1,10 @@
+import fist_paths as _fp
 """2x2 归因：FiST vs Modified Cosine × 三种库配置（同一批 300/系查询，±10 ppm 窗内全部候选）。
 
 - 查询：与 E1_modcos_merged.py 相同（同一 RandomState(0)、同一循环顺序、同一批 sel）
 - 候选：±10 ppm 窗内全部候选（不截断）
 - 两种打分使用完全相同的候选集
-输出：/mnt/e/zxf/realms_test/gastric/E2_attribution_2x2.json
+输出：${FIST_ZXF_ROOT}/realms_test/gastric/E2_attribution_2x2.json
 """
 import json
 import pickle
@@ -13,11 +14,11 @@ import h5py
 import numpy as np
 import pandas as pd
 
-H5 = "/home/xdc/repro/data/nist20_processed.hdf5"
-B = "/home/xdc/repro/bench"
-G = "/mnt/e/zxf/realms_test/gastric"
-MB = "/mnt/e/zxf/realms_test/massbank"
-GL = "/mnt/e/zxf/realms_test/gnps_lib"
+H5 = _fp.REPRO_ROOT + '/data/nist20_processed.hdf5'
+B = _fp.REPRO_ROOT + '/bench'
+G = _fp.ZXF_ROOT + '/realms_test/gastric'
+MB = _fp.ZXF_ROOT + '/realms_test/massbank'
+GL = _fp.ZXF_ROOT + '/realms_test/gnps_lib'
 PPM = 10.0
 NSUB = 300
 NBIN = 20000

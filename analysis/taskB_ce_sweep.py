@@ -1,3 +1,4 @@
+import fist_paths as _fp
 """任务B：GNPS 在不同碰撞能量（20/35/50）下重编码，评估胃癌检索。"""
 import json
 import pickle
@@ -8,13 +9,13 @@ import numpy as np
 import pandas as pd
 import torch
 
-sys.path.insert(0, "/home/xdc/repro/03_Code")
+sys.path.insert(0, _fp.REPRO_ROOT + '/03_Code')
 from config import ADDUCT_MAPPING, INSTRUMENT_MAPPING
 from cache_embeddings import spectra_to_pist_input, collate_raw_spectra, load_pist_model
 
-B = "/home/xdc/repro/bench"
-G = "/mnt/e/zxf/realms_test/gastric"
-GL = "/mnt/e/zxf/realms_test/gnps_lib"
+B = _fp.REPRO_ROOT + '/bench'
+G = _fp.ZXF_ROOT + '/realms_test/gastric'
+GL = _fp.ZXF_ROOT + '/realms_test/gnps_lib'
 dev = "cuda"
 PPM = 10.0
 
@@ -32,7 +33,7 @@ prec_tr = meta_a.precursor_mz.values.astype(np.float64)
 
 rows = json.load(open(f"{B}/gnps_rows.json"))
 print("GNPS 谱", len(rows), flush=True)
-model = load_pist_model("/home/xdc/repro/weights/pist_v2_best.pt", dev)
+model = load_pist_model(_fp.REPRO_ROOT + '/weights/pist_v2_best.pt', dev)
 a_id = ADDUCT_MAPPING.get("[M+H]+", 0)
 i_id = INSTRUMENT_MAPPING.get("HCD", 0)
 

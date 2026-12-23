@@ -1,7 +1,8 @@
+import fist_paths as _fp
 """瓶颈迁移分析 1：查询级覆盖 + 兑现率 + 候选密度（干扰）曲线。
 
 只用已有的 FiST 嵌入与库 embedding，不训练任何模型。
-输出: /mnt/e/zxf/realms_test/gastric/migration_stats.json, migration_perquery.npz
+输出: ${FIST_ZXF_ROOT}/realms_test/gastric/migration_stats.json, migration_perquery.npz
 """
 import json
 import pickle
@@ -10,10 +11,10 @@ import time
 import numpy as np
 import pandas as pd
 
-B = "/home/xdc/repro/bench"
-MB = "/mnt/e/zxf/realms_test/massbank"
-GL = "/mnt/e/zxf/realms_test/gnps_lib"
-G = "/mnt/e/zxf/realms_test/gastric"
+B = _fp.REPRO_ROOT + '/bench'
+MB = _fp.ZXF_ROOT + '/realms_test/massbank'
+GL = _fp.ZXF_ROOT + '/realms_test/gnps_lib'
+G = _fp.ZXF_ROOT + '/realms_test/gastric'
 PPM = 10.0
 
 t0 = time.time()

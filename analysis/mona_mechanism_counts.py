@@ -1,12 +1,13 @@
+import fist_paths as _fp
 """Quick MoNA mechanism stats: candidate-count shift after adding MoNA (mass-window only)."""
 import numpy as np, pickle, json, time
-G='/mnt/e/zxf/realms_test/gastric'
-B='/home/xdc/repro/bench'
+G=_fp.ZXF_ROOT + '/realms_test/gastric'
+B=_fp.REPRO_ROOT + '/bench'
 PPM=10.0
 t0=time.time()
 data=pickle.load(open(f'{G}/gastric_parsed.pkl','rb'))
 cache=json.load(open(f'{G}/panel_structure_cache.json'))
-z=np.load('/mnt/e/zxf/realms_test/mona/mona_emb.npz',allow_pickle=True)
+z=np.load(_fp.ZXF_ROOT + '/realms_test/mona/mona_emb.npz',allow_pickle=True)
 pmo=z['prec'].astype(np.float64); kmo=z['keys'].astype(str)
 o=np.argsort(pmo); pmo=pmo[o]; kmo=kmo[o]
 print('MoNA loaded',len(pmo),f'{time.time()-t0:.0f}s',flush=True)

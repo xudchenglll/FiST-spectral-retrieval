@@ -1,6 +1,7 @@
+import fist_paths as _fp
 """Cluster bootstrap (by target compound, pooling all queries across cells) for main library-expansion and MoNA contrasts."""
 import numpy as np, pickle, json
-G='/mnt/e/zxf/realms_test/gastric'
+G=_fp.ZXF_ROOT + '/realms_test/gastric'
 Bootstrap=10000
 rng=np.random.default_rng(20261223)
 d=pickle.load(open(f'{G}/gastric_parsed.pkl','rb'))

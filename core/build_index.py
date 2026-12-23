@@ -15,7 +15,7 @@ build_index.py - 构建 PiST-RAG 统一 FAISS 索引
     - metadata.pkl: 化合物元数据
     - precursor_mz_index.npy: precursor m/z 数组 (用于预过滤)
 
-    python build_index.py --checkpoint /data/zhangxiaofeng/SpectralVec/spectral_encoder_v3/experiments/pist_v2/best.pt --sources nist20:/data/zhangxiaofeng/SpectralVec/spectral_encoder_v3/data/nist20_processed.hdf5:/data/zhangxiaofeng/SpectralVec/spectral_encoder_v3/data/labels_with_split.tsv:train hmdb:/data/zhangxiaofeng/SpectralVec/spectral_encoder_v3/data/hmdb_processed.hdf5:/data/zhangxiaofeng/SpectralVec/spectral_encoder_v3/data/hmdb_labels.tsv --output-dir /data/zhangxiaofeng/SpectralVec/spectral_encoder_v3/rag/ --index-type flat --batch-size 256
+    python build_index.py --checkpoint ${FIST_LEGACY_ROOT}/SpectralVec/spectral_encoder_v3/experiments/pist_v2/best.pt --sources nist20:${FIST_LEGACY_ROOT}/SpectralVec/spectral_encoder_v3/data/nist20_processed.hdf5:${FIST_LEGACY_ROOT}/SpectralVec/spectral_encoder_v3/data/labels_with_split.tsv:train hmdb:${FIST_LEGACY_ROOT}/SpectralVec/spectral_encoder_v3/data/hmdb_processed.hdf5:${FIST_LEGACY_ROOT}/SpectralVec/spectral_encoder_v3/data/hmdb_labels.tsv --output-dir ${FIST_LEGACY_ROOT}/SpectralVec/spectral_encoder_v3/rag/ --index-type flat --batch-size 256
     
 Author: PiST-RAG
 """

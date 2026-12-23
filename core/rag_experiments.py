@@ -1,3 +1,4 @@
+import fist_paths as _fp
 """
 rag_experiments.py - PiST-RAG 对比实验
 
@@ -628,18 +629,18 @@ def main():
     
     # 数据路径
     parser.add_argument("--nist20-hdf5", type=str, 
-        default="/data/zhangxiaofeng/SpectralVec/spectral_encoder_v3/data/nist20_processed.hdf5",
+        default=_fp.LEGACY_ROOT + '/SpectralVec/spectral_encoder_v3/data/nist20_processed.hdf5',
         help="NIST20 HDF5 数据路径")
     parser.add_argument("--nist20-labels", type=str,
-        default="/data/zhangxiaofeng/SpectralVec/spectral_encoder_v3/data/labels_with_split.tsv",
+        default=_fp.LEGACY_ROOT + '/SpectralVec/spectral_encoder_v3/data/labels_with_split.tsv',
         help="NIST20 标签文件路径")
     
     # RAG 配置
     parser.add_argument("--index-dir", type=str,
-        default="/data/zhangxiaofeng/SpectralVec/spectral_encoder_v3/rag",
+        default=_fp.LEGACY_ROOT + '/SpectralVec/spectral_encoder_v3/rag',
         help="FAISS 索引目录")
     parser.add_argument("--checkpoint", type=str,
-        default="/data/zhangxiaofeng/SpectralVec/spectral_encoder_v3/experiments/pist_v2/best.pt",
+        default=_fp.LEGACY_ROOT + '/SpectralVec/spectral_encoder_v3/experiments/pist_v2/best.pt',
         help="PiST v2 模型路径")
     
     # 实验参数
@@ -656,7 +657,7 @@ def main():
     
     # 输出
     parser.add_argument("--output-dir", type=str,
-        default="/data/zhangxiaofeng/SpectralVec/spectral_encoder_v3/rag/experiments",
+        default=_fp.LEGACY_ROOT + '/SpectralVec/spectral_encoder_v3/rag/experiments',
         help="实验结果输出目录")
     
     args = parser.parse_args()

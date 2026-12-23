@@ -1,3 +1,4 @@
+import fist_paths as _fp
 """
 merge_nist20_preds.py - 合并多个 ICEBERG 预测 HDF5 文件
 
@@ -6,7 +7,7 @@ merge_nist20_preds.py - 合并多个 ICEBERG 预测 HDF5 文件
     正确处理 ICEBERG 嵌套结构: pred_{spec}/ikey/collision {CE}/spec
 
 使用方法:
-    python merge_nist20_preds.py --input /data/zhangxiaofeng/SpectralVec/spectral_encoder_v2/predicted_spectra/train/preds.hdf5 /data/zhangxiaofeng/SpectralVec/spectral_encoder_v2/predicted_spectra/val/preds.hdf5 /data/zhangxiaofeng/SpectralVec/spectral_encoder_v2/predicted_spectra/test/preds.hdf5 --output /data/zhangxiaofeng/SpectralVec/spectral_encoder_v3/data/nist20_predicted_merged_preds.hdf5
+    python merge_nist20_preds.py --input ${FIST_LEGACY_ROOT}/SpectralVec/spectral_encoder_v2/predicted_spectra/train/preds.hdf5 ${FIST_LEGACY_ROOT}/SpectralVec/spectral_encoder_v2/predicted_spectra/val/preds.hdf5 ${FIST_LEGACY_ROOT}/SpectralVec/spectral_encoder_v2/predicted_spectra/test/preds.hdf5 --output ${FIST_LEGACY_ROOT}/SpectralVec/spectral_encoder_v3/data/nist20_predicted_merged_preds.hdf5
 """
 
 
@@ -115,7 +116,7 @@ def main():
     parser.add_argument(
         "--output",
         type=str,
-        default="/data/zhangxiaofeng/SpectralVec/spectral_encoder_v2/predicted_spectra/merged_preds.hdf5",
+        default=_fp.LEGACY_ROOT + '/SpectralVec/spectral_encoder_v2/predicted_spectra/merged_preds.hdf5',
         help="Path to save the merged HDF5 file",
     )
     args = parser.parse_args()

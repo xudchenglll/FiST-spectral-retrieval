@@ -1,3 +1,4 @@
+import fist_paths as _fp
 """第一批防守实验：质量窗随机对照、质量容差敏感性、峰数分层、bootstrap CI。
 
 库：NIST20 + GNPS + MassBank（三源实验层），bench 嵌入。
@@ -8,10 +9,10 @@ import pickle
 import numpy as np
 import pandas as pd
 
-B = "/home/xdc/repro/bench"
-G = "/mnt/e/zxf/realms_test/gastric"
-GL = "/mnt/e/zxf/realms_test/gnps_lib"
-MB = "/mnt/e/zxf/realms_test/massbank"
+B = _fp.REPRO_ROOT + '/bench'
+G = _fp.ZXF_ROOT + '/realms_test/gastric'
+GL = _fp.ZXF_ROOT + '/realms_test/gnps_lib'
+MB = _fp.ZXF_ROOT + '/realms_test/massbank'
 PPM_LIST = [5.0, 10.0, 20.0]
 PK_BINS = [(5, 10), (10, 20), (20, 50), (50, 10**9)]
 

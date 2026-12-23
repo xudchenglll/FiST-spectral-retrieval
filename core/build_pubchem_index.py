@@ -1,3 +1,4 @@
+import fist_paths as _fp
 """
 build_pubchem_index.py - 构建 PubChem 离线查找索引
 
@@ -10,7 +11,7 @@ build_pubchem_index.py - 构建 PubChem 离线查找索引
     分段写入以控制内存。对于超大文件建议使用 --max-entries 限制。
 
 使用方法:
-    python build_pubchem_index.py --pubchem-dir /data/zhangxiaofeng/code/code/data/PubChem --output-dir /data/zhangxiaofeng/SpectralVec/spectral_encoder_v3/PubChem_index
+    python build_pubchem_index.py --pubchem-dir ${FIST_LEGACY_ROOT}/code/code/data/PubChem --output-dir ${FIST_LEGACY_ROOT}/SpectralVec/spectral_encoder_v3/PubChem_index
 """
 
 import os
@@ -191,12 +192,12 @@ def main():
     parser = argparse.ArgumentParser(description="Build PubChem Offline Index")
     parser.add_argument(
         "--pubchem-dir", type=str,
-        default="/data/zhangxiaofeng/code/code/data/PubChem",
+        default=_fp.LEGACY_ROOT + '/code/code/data/PubChem',
         help="Directory containing PubChem raw txt files",
     )
     parser.add_argument(
         "--output-dir", type=str,
-        default="/data/zhangxiaofeng/code/code/data/PubChem_index",
+        default=_fp.LEGACY_ROOT + '/code/code/data/PubChem_index',
         help="Directory to save parsed pickle files",
     )
     parser.add_argument(

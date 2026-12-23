@@ -1,3 +1,4 @@
+import fist_paths as _fp
 """补充：Modified Cosine 基线（对真实库）与 B/C 配对比较。"""
 import json, pickle, sys
 import numpy as np
@@ -5,17 +6,17 @@ import pandas as pd
 import torch
 import h5py
 
-sys.path.insert(0, "/home/xdc/repro/03_Code")
+sys.path.insert(0, _fp.REPRO_ROOT + '/03_Code')
 from config import ADDUCT_MAPPING, INSTRUMENT_MAPPING
 from cache_embeddings import spectra_to_pist_input, collate_raw_spectra, load_pist_model
 
-IDX = "/mnt/e/zxf/NIST20_MSMS_Retrieval_Repro/05_Predicted_Spectra_and_Index/Unified_Vector_Index"
-H5 = "/home/xdc/repro/data/nist20_processed.hdf5"
-B = "/home/xdc/repro/bench"
+IDX = _fp.ZXF_ROOT + '/NIST20_MSMS_Retrieval_Repro/05_Predicted_Spectra_and_Index/Unified_Vector_Index'
+H5 = _fp.REPRO_ROOT + '/data/nist20_processed.hdf5'
+B = _fp.REPRO_ROOT + '/bench'
 dev = "cuda"
 PPM = 10.0
 
-ref = json.load(open("/mnt/e/zxf/realms_test/ms2_refined.json"))
+ref = json.load(open(_fp.ZXF_ROOT + '/realms_test/ms2_refined.json'))
 md = pickle.load(open(f"{IDX}/metadata.pkl", "rb"))
 src = np.array([m["source"] for m in md])
 prec = np.array([m["precursor_mz"] for m in md], dtype=np.float64)

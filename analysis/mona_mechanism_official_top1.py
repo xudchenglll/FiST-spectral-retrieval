@@ -1,12 +1,13 @@
+import fist_paths as _fp
 """Recompute post-MoNA top-1 using exactly the same argsort rule as eval_with_mona.py, for mechanism totals."""
 import numpy as np, pandas as pd, pickle, json, time
-B='/home/xdc/repro/bench'; MB='/mnt/e/zxf/realms_test/massbank'; GL='/mnt/e/zxf/realms_test/gnps_lib'; G='/mnt/e/zxf/realms_test/gastric'
+B=_fp.REPRO_ROOT + '/bench'; MB=_fp.ZXF_ROOT + '/realms_test/massbank'; GL=_fp.ZXF_ROOT + '/realms_test/gnps_lib'; G=_fp.ZXF_ROOT + '/realms_test/gastric'
 PPM=10.0; t0=time.time()
 meta_a=pd.read_parquet(f'{B}/meta_a.parquet')
 E1=np.load(f'{B}/train_real_emb.npy').astype(np.float32); ik1=np.load(f'{B}/train_real_ik.npy',allow_pickle=True).astype(str); p1=meta_a.precursor_mz.values.astype(np.float64)
 zg=np.load(f'{GL}/gnps_emb.npz',allow_pickle=True); E2,ik2,p2=zg['E'].astype(np.float32),zg['keys'].astype(str),zg['prec'].astype(np.float64)
 zm=np.load(f'{MB}/massbank_emb3.npz',allow_pickle=True); E3,ik3,p3=zm['E'].astype(np.float32),zm['keys'].astype(str),zm['prec'].astype(np.float64)
-zmo=np.load('/mnt/e/zxf/realms_test/mona/mona_emb.npz',allow_pickle=True); E4,ik4,p4=zmo['E'].astype(np.float32),zmo['keys'].astype(str),zmo['prec'].astype(np.float64)
+zmo=np.load(_fp.ZXF_ROOT + '/realms_test/mona/mona_emb.npz',allow_pickle=True); E4,ik4,p4=zmo['E'].astype(np.float32),zmo['keys'].astype(str),zmo['prec'].astype(np.float64)
 SOURCES=[]
 for E,ik,pr in ((E1,ik1,p1),(E2,ik2,p2),(E3,ik3,p3),(E4,ik4,p4)):
     o=np.argsort(pr); SOURCES.append((E[o],ik[o],pr[o]))

@@ -1,11 +1,12 @@
+import fist_paths as _fp
 """GNPS 查询集（库中不含 GNPS）在 NIST20 与 +MassBank 两配置下的 R@1。"""
 import json
 
 import numpy as np
 import pandas as pd
 
-B = "/home/xdc/repro/bench"
-MB = "/mnt/e/zxf/realms_test/massbank"
+B = _fp.REPRO_ROOT + '/bench'
+MB = _fp.ZXF_ROOT + '/realms_test/massbank'
 PPM = 10.0
 
 rows = json.load(open(f"{B}/gnps_rows.json"))
@@ -23,7 +24,7 @@ zm = np.load(f"{MB}/massbank_emb3.npz", allow_pickle=True)
 E_m, ik_m, prec_m = zm["E"], zm["keys"].astype(str), zm["prec"].astype(np.float64)
 
 import pickle
-IDX = "/mnt/e/zxf/NIST20_MSMS_Retrieval_Repro/05_Predicted_Spectra_and_Index/Unified_Vector_Index"
+IDX = _fp.ZXF_ROOT + '/NIST20_MSMS_Retrieval_Repro/05_Predicted_Spectra_and_Index/Unified_Vector_Index'
 md = pickle.load(open(f"{IDX}/metadata.pkl", "rb"))
 ik_all = np.array([m["inchikey"][:14] for m in md])
 prec_all = np.array([m["precursor_mz"] for m in md], dtype=np.float64)
@@ -63,5 +64,5 @@ for name, E_lib, ik_lib, prec_lib in (
     out.append(r)
     print(json.dumps(r), flush=True)
 
-json.dump(out, open("/mnt/e/zxf/realms_test/gastric/gnps_three_cfg.json", "w"), indent=1)
+json.dump(out, open(_fp.ZXF_ROOT + '/realms_test/gastric/gnps_three_cfg.json', "w"), indent=1)
 print("DONE", flush=True)

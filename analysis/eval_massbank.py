@@ -1,3 +1,4 @@
+import fist_paths as _fp
 """合并库（NIST20 + GNPS + MassBank）上的胃癌与 NIST20 测试集评估。"""
 import json
 import pickle
@@ -6,11 +7,11 @@ import sys
 import numpy as np
 import pandas as pd
 
-IDX = "/mnt/e/zxf/NIST20_MSMS_Retrieval_Repro/05_Predicted_Spectra_and_Index/Unified_Vector_Index"
-B = "/home/xdc/repro/bench"
-G = "/mnt/e/zxf/realms_test/gastric"
-GL = "/mnt/e/zxf/realms_test/gnps_lib"
-MB = "/mnt/e/zxf/realms_test/massbank"
+IDX = _fp.ZXF_ROOT + '/NIST20_MSMS_Retrieval_Repro/05_Predicted_Spectra_and_Index/Unified_Vector_Index'
+B = _fp.REPRO_ROOT + '/bench'
+G = _fp.ZXF_ROOT + '/realms_test/gastric'
+GL = _fp.ZXF_ROOT + '/realms_test/gnps_lib'
+MB = _fp.ZXF_ROOT + '/realms_test/massbank'
 PPM = 10.0
 P = 1.007276466
 D = {"[M+H]+": P, "[M-H]-": -P, "[M+Na]+": 22.989218, "[M+K]+": 38.963158,

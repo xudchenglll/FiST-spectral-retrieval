@@ -7,7 +7,7 @@ run_exp_d.py - Exp-D: 潜空间特征的降维可视化
     3. D3: 消融变体雷达图 (Radar Chart)
 
 使用方法:
-    python run_exp_d.py --checkpoint /data/zhangxiaofeng/SpectralVec/spectral_encoder_v3/experiments/pist_v2/best.pt --hdf5 /data/zhangxiaofeng/SpectralVec/spectral_encoder_v3/data/nist20_processed.hdf5 --labels /data/zhangxiaofeng/SpectralVec/spectral_encoder_v3/data/labels_with_split.tsv --output-dir /data/zhangxiaofeng/SpectralVec/spectral_encoder_v3/experiments/exp_d
+    python run_exp_d.py --checkpoint ${FIST_LEGACY_ROOT}/SpectralVec/spectral_encoder_v3/experiments/pist_v2/best.pt --hdf5 ${FIST_LEGACY_ROOT}/SpectralVec/spectral_encoder_v3/data/nist20_processed.hdf5 --labels ${FIST_LEGACY_ROOT}/SpectralVec/spectral_encoder_v3/data/labels_with_split.tsv --output-dir ${FIST_LEGACY_ROOT}/SpectralVec/spectral_encoder_v3/experiments/exp_d
 
     # 含消融变体
     python run_exp_d.py \

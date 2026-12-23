@@ -1,3 +1,4 @@
+import fist_paths as _fp
 """用 2,000 个 train 化合物训练 Adapter，在 300 个 test 化合物上无泄漏评测。"""
 import json, sys
 import numpy as np
@@ -7,16 +8,16 @@ import torch
 import torch.nn.functional as F
 import faiss
 
-sys.path.insert(0, "/home/xdc/repro/03_Code")
+sys.path.insert(0, _fp.REPRO_ROOT + '/03_Code')
 from config import ADDUCT_MAPPING, INSTRUMENT_MAPPING
 from cache_embeddings import spectra_to_pist_input, collate_raw_spectra, load_pist_model
 from train_adapter import BottleneckAdapter
 
-B = "/home/xdc/repro/bench"
-H5 = "/home/xdc/repro/data/nist20_processed.hdf5"
+B = _fp.REPRO_ROOT + '/bench'
+H5 = _fp.REPRO_ROOT + '/data/nist20_processed.hdf5'
 dev = "cuda" if torch.cuda.is_available() else "cpu"
 torch.manual_seed(42); np.random.seed(42)
-model = load_pist_model("/home/xdc/repro/weights/pist_v2_best.pt", dev)
+model = load_pist_model(_fp.REPRO_ROOT + '/weights/pist_v2_best.pt', dev)
 
 INSTR = {"Orbitrap": "HCD", "QTOF": "QTOF", "HCD": "HCD"}
 

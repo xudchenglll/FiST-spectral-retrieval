@@ -1,3 +1,4 @@
+import fist_paths as _fp
 """单独计算 +predicted 配置下的 Top-1 余弦（降低峰值内存）。"""
 import json
 import pickle
@@ -5,11 +6,11 @@ import pickle
 import numpy as np
 import pandas as pd
 
-B = "/home/xdc/repro/bench"
-MB = "/mnt/e/zxf/realms_test/massbank"
-GL = "/mnt/e/zxf/realms_test/gnps_lib"
-G = "/mnt/e/zxf/realms_test/gastric"
-IDX = "/mnt/e/zxf/NIST20_MSMS_Retrieval_Repro/05_Predicted_Spectra_and_Index/Unified_Vector_Index"
+B = _fp.REPRO_ROOT + '/bench'
+MB = _fp.ZXF_ROOT + '/realms_test/massbank'
+GL = _fp.ZXF_ROOT + '/realms_test/gnps_lib'
+G = _fp.ZXF_ROOT + '/realms_test/gastric'
+IDX = _fp.ZXF_ROOT + '/NIST20_MSMS_Retrieval_Repro/05_Predicted_Spectra_and_Index/Unified_Vector_Index'
 PPM = 10.0
 NSUB = 20000
 

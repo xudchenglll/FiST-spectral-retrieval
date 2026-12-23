@@ -1,10 +1,11 @@
+import fist_paths as _fp
 """检查三细胞系的信号强度是否系统性不同（混杂检验）。"""
 import json
 import pickle
 
 import numpy as np
 
-G = "/mnt/e/zxf/realms_test/gastric"
+G = _fp.ZXF_ROOT + '/realms_test/gastric'
 data = pickle.load(open(f"{G}/gastric_parsed.pkl", "rb"))
 store = data["store"]
 

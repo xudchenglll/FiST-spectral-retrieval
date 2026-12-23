@@ -1,3 +1,4 @@
+import fist_paths as _fp
 """MassBank 最终解析（MS2 + ExactMass）并编码。"""
 import json
 import re
@@ -7,12 +8,12 @@ import time
 import numpy as np
 import torch
 
-sys.path.insert(0, "/home/xdc/repro/03_Code")
+sys.path.insert(0, _fp.REPRO_ROOT + '/03_Code')
 from config import ADDUCT_MAPPING, INSTRUMENT_MAPPING
 from cache_embeddings import spectra_to_pist_input, collate_raw_spectra, load_pist_model
 
-MSP = "/mnt/e/zxf/realms_test/massbank/MassBank_NISTformat.msp"
-MB = "/mnt/e/zxf/realms_test/massbank"
+MSP = _fp.ZXF_ROOT + '/realms_test/massbank/MassBank_NISTformat.msp'
+MB = _fp.ZXF_ROOT + '/realms_test/massbank'
 dev = "cuda"
 
 recs, cur, peaks = [], {}, []
@@ -65,7 +66,7 @@ for r in recs:
 print("最终可用:", len(good), "| 化合物", len({g['key'] for g in good}), flush=True)
 json.dump(good, open(f"{MB}/massbank_parsed3.json", "w"))
 
-model = load_pist_model("/home/xdc/repro/weights/pist_v2_best.pt", dev)
+model = load_pist_model(_fp.REPRO_ROOT + '/weights/pist_v2_best.pt', dev)
 A_POS = ADDUCT_MAPPING.get("[M+H]+", 0); A_NEG = ADDUCT_MAPPING.get("[M-H]-", 0)
 I_ID = INSTRUMENT_MAPPING.get("HCD", 0)
 

@@ -1,3 +1,4 @@
+import fist_paths as _fp
 """膀胱 + 卵巢：三方法（FiST / ModCos / BinnedCos）在真实数据上的对比（无真值代理指标）。"""
 import json
 import os
@@ -8,13 +9,13 @@ import h5py
 import numpy as np
 import torch
 
-sys.path.insert(0, "/home/xdc/repro/03_Code")
+sys.path.insert(0, _fp.REPRO_ROOT + '/03_Code')
 from config import ADDUCT_MAPPING, INSTRUMENT_MAPPING
 from cache_embeddings import spectra_to_pist_input, collate_raw_spectra, load_pist_model
 
-IDX = "/mnt/e/zxf/NIST20_MSMS_Retrieval_Repro/05_Predicted_Spectra_and_Index/Unified_Vector_Index"
-H5 = "/home/xdc/repro/data/nist20_processed.hdf5"
-G = "/mnt/e/zxf/realms_test"
+IDX = _fp.ZXF_ROOT + '/NIST20_MSMS_Retrieval_Repro/05_Predicted_Spectra_and_Index/Unified_Vector_Index'
+H5 = _fp.REPRO_ROOT + '/data/nist20_processed.hdf5'
+G = _fp.ZXF_ROOT + '/realms_test'
 dev = "cuda"
 PPM = 10.0
 NSUB = 600
@@ -27,7 +28,7 @@ emb = np.load(f"{IDX}/embeddings.npy", mmap_mode="r")
 real_rows = np.where(src == "nist20")[0]
 o = np.argsort(prec[real_rows]); rows_real = real_rows[o]; prec_real = prec[rows_real]
 
-model = load_pist_model("/home/xdc/repro/weights/pist_v2_best.pt", dev)
+model = load_pist_model(_fp.REPRO_ROOT + '/weights/pist_v2_best.pt', dev)
 a_id = ADDUCT_MAPPING.get("[M+H]+", 0); i_id = INSTRUMENT_MAPPING.get("HCD", 0)
 
 

@@ -1,3 +1,4 @@
+import fist_paths as _fp
 """在 ModCos 使用的同一 3,000 条子集上评估 FiST（真实库，公平对比）。"""
 import json
 import pickle
@@ -5,9 +6,9 @@ import sys
 
 import numpy as np
 
-IDX = "/mnt/e/zxf/NIST20_MSMS_Retrieval_Repro/05_Predicted_Spectra_and_Index/Unified_Vector_Index"
-B = "/home/xdc/repro/bench"
-G = "/mnt/e/zxf/realms_test/gastric"
+IDX = _fp.ZXF_ROOT + '/NIST20_MSMS_Retrieval_Repro/05_Predicted_Spectra_and_Index/Unified_Vector_Index'
+B = _fp.REPRO_ROOT + '/bench'
+G = _fp.ZXF_ROOT + '/realms_test/gastric'
 PPM = 10.0
 NSUB = 3000
 

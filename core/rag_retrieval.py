@@ -1,3 +1,4 @@
+import fist_paths as _fp
 """
 rag_retrieval.py - PiST-RAG 检索管线
 
@@ -38,14 +39,14 @@ except ImportError:
 class RAGConfig:
     """RAG 检索系统配置"""
     # 索引文件路径
-    index_dir: str = "/data/zhangxiaofeng/SpectralVec/spectral_encoder_v3/rag"
+    index_dir: str = _fp.LEGACY_ROOT + '/SpectralVec/spectral_encoder_v3/rag'
     index_file: str = "unified_index.faiss"
     metadata_file: str = "metadata.pkl"
     mz_index_file: str = "precursor_mz_index.npy"
     embeddings_file: str = "embeddings.npy"
     
     # PiST v2 模型路径
-    checkpoint: str = "/data/zhangxiaofeng/SpectralVec/spectral_encoder_v3/experiments/pist_v2/best.pt"
+    checkpoint: str = _fp.LEGACY_ROOT + '/SpectralVec/spectral_encoder_v3/experiments/pist_v2/best.pt'
     
     # 检索参数
     top_k: int = 20

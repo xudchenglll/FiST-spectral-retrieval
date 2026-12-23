@@ -1,14 +1,15 @@
+import fist_paths as _fp
 import numpy as np, pandas as pd, pickle, json, time, copy
 from rdkit import Chem, RDLogger, DataStructs
 from rdkit.Chem import AllChem
 RDLogger.DisableLog('rdApp.*')
-B='/home/xdc/repro/bench'; G='/mnt/e/zxf/realms_test/gastric'; t0=time.time()
+B=_fp.REPRO_ROOT + '/bench'; G=_fp.ZXF_ROOT + '/realms_test/gastric'; t0=time.time()
 z=np.load(f'{B}/rerank_v2_top50.npz',allow_pickle=True); D=z['D']; I=z['I']; mass_ok=z['mass_ok']; cand_pc=z['cand_pc']; truth=z['truth'].astype(str)
 ik_tr=np.load(f'{B}/train_real_ik.npy',allow_pickle=True).astype(str); names=np.load(f'{B}/scan_names.npy',allow_pickle=True); ds=np.load(f'{B}/scan_ds.npy',allow_pickle=True); nm_te=names[np.where(ds=='nist20_test')[0]]
 lib_ik=np.concatenate([ik_tr,nm_te]).astype(str)
 # build fingerprints from existing experimental map + NIST20 label table
 fp=pickle.load(open(f'{G}/library_fp_ecfp4_2048.pkl','rb'))['fp']; print('existing fps',len(fp),f'{time.time()-t0:.0f}s')
-labels=pd.read_csv('/mnt/e/zxf/NIST20_MSMS_Retrieval_Repro/02_Processed_Data/labels_with_split.tsv',sep='\t',usecols=['smiles','inchikey_2d'])
+labels=pd.read_csv(_fp.ZXF_ROOT + '/NIST20_MSMS_Retrieval_Repro/02_Processed_Data/labels_with_split.tsv',sep='\t',usecols=['smiles','inchikey_2d'])
 need=set(truth)|set(lib_ik[np.unique(I)])
 missing=[k for k in need if k not in fp]
 print('need',len(need),'missing fps',len(missing),f'{time.time()-t0:.0f}s')

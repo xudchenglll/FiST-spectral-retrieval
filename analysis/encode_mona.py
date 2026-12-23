@@ -1,3 +1,4 @@
+import fist_paths as _fp
 """编码 MoNA：1.36M 条 MS2 用 FiST 编码。"""
 import json
 import sys
@@ -6,12 +7,12 @@ import time
 import numpy as np
 import torch
 
-sys.path.insert(0, "/home/xdc/repro/03_Code")
+sys.path.insert(0, _fp.REPRO_ROOT + '/03_Code')
 from config import ADDUCT_MAPPING, INSTRUMENT_MAPPING
 from cache_embeddings import spectra_to_pist_input, collate_raw_spectra, load_pist_model
 
-IN = "/mnt/e/zxf/realms_test/mona/mona_ms2.npz"
-OUT = "/mnt/e/zxf/realms_test/mona/mona_emb.npz"
+IN = _fp.ZXF_ROOT + '/realms_test/mona/mona_ms2.npz'
+OUT = _fp.ZXF_ROOT + '/realms_test/mona/mona_emb.npz'
 dev = "cuda"
 
 z = np.load(IN, allow_pickle=True)
@@ -46,7 +47,7 @@ def adduct_id(pt, md):
     return ADDUCT_MAPPING.get("[M+H]+" if md == "P" else "[M-H]-", 0)
 
 I_ID = INSTRUMENT_MAPPING.get("HCD", 0)
-model = load_pist_model("/home/xdc/repro/weights/pist_v2_best.pt", dev)
+model = load_pist_model(_fp.REPRO_ROOT + '/weights/pist_v2_best.pt', dev)
 B = 1024
 outs = []
 t0 = time.time()

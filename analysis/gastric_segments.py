@@ -1,9 +1,10 @@
+import fist_paths as _fp
 """分析胃癌 MS2 的 RT 结构，找出 bk / Cell 分段（按 RT 空档切分）。"""
 import glob
 import os
 import numpy as np
 
-D = "/mnt/e/zxf/realms_test/gastric/mgf"
+D = _fp.ZXF_ROOT + '/realms_test/gastric/mgf'
 
 for fp in sorted(glob.glob(os.path.join(D, "*.mgf"))):
     name = os.path.basename(fp).replace(".mgf", "")

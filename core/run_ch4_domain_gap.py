@@ -16,7 +16,7 @@ run_ch4_domain_gap.py - Chapter 4.1: 虚拟与真实谱图的域差异分析
         --output-dir ./eva/ch4_domain_gap
 
     # 合并多个 predicted HDF5 (train+val+test 全部):
-    python run_ch4_domain_gap.py --pist-checkpoint /data/zhangxiaofeng/SpectralVec/spectral_encoder_v3/experiments/pist_v2/best.pt --real-jsonl /data/zhangxiaofeng/SpectralVec_v2/data/cleaned/cleaned_filtered.jsonl --split-indices /data/zhangxiaofeng/SpectralVec_v2/data/data_analysis/data_split_indices_threshold3.json --predicted-hdf5 /data/zhangxiaofeng/SpectralVec/spectral_encoder_v2/predicted_spectra/train/preds.hdf5 /data/zhangxiaofeng/SpectralVec/spectral_encoder_v2/predicted_spectra/val/preds.hdf5 /data/zhangxiaofeng/SpectralVec/spectral_encoder_v2/predicted_spectra/test/preds.hdf5 --output-dir /data/zhangxiaofeng/SpectralVec/spectral_encoder_v3/experiments/ch4_domain_gap
+    python run_ch4_domain_gap.py --pist-checkpoint ${FIST_LEGACY_ROOT}/SpectralVec/spectral_encoder_v3/experiments/pist_v2/best.pt --real-jsonl ${FIST_LEGACY_ROOT}/SpectralVec_v2/data/cleaned/cleaned_filtered.jsonl --split-indices ${FIST_LEGACY_ROOT}/SpectralVec_v2/data/data_analysis/data_split_indices_threshold3.json --predicted-hdf5 ${FIST_LEGACY_ROOT}/SpectralVec/spectral_encoder_v2/predicted_spectra/train/preds.hdf5 ${FIST_LEGACY_ROOT}/SpectralVec/spectral_encoder_v2/predicted_spectra/val/preds.hdf5 ${FIST_LEGACY_ROOT}/SpectralVec/spectral_encoder_v2/predicted_spectra/test/preds.hdf5 --output-dir ${FIST_LEGACY_ROOT}/SpectralVec/spectral_encoder_v3/experiments/ch4_domain_gap
 """
 
 """
@@ -37,7 +37,7 @@ run_ch4_domain_gap.py - Chapter 4.1: 虚拟与真实谱图的域差异分析
         --output-dir ./eva/ch4_domain_gap
 
     # 合并多个 predicted HDF5 (train+val+test 全部):
-    python run_ch4_domain_gap.py --pist-checkpoint /data/zhangxiaofeng/SpectralVec/spectral_encoder_v3/experiments/pist_v2/best.pt --real-jsonl /data/zhangxiaofeng/SpectralVec_v2/data/cleaned/cleaned_filtered.jsonl --split-indices /data/zhangxiaofeng/SpectralVec_v2/data/data_analysis/data_split_indices_threshold3.json --predicted-hdf5 /data/zhangxiaofeng/SpectralVec/spectral_encoder_v2/predicted_spectra/train/preds.hdf5 /data/zhangxiaofeng/SpectralVec/spectral_encoder_v2/predicted_spectra/val/preds.hdf5 /data/zhangxiaofeng/SpectralVec/spectral_encoder_v2/predicted_spectra/test/preds.hdf5  --cache-npz /data/zhangxiaofeng/SpectralVec/spectral_encoder_v3/experiments/ch4_domain_gap/cache/paired_embeddings.npz --output-dir /data/zhangxiaofeng/SpectralVec/spectral_encoder_v3/experiments/ch4_domain_gap
+    python run_ch4_domain_gap.py --pist-checkpoint ${FIST_LEGACY_ROOT}/SpectralVec/spectral_encoder_v3/experiments/pist_v2/best.pt --real-jsonl ${FIST_LEGACY_ROOT}/SpectralVec_v2/data/cleaned/cleaned_filtered.jsonl --split-indices ${FIST_LEGACY_ROOT}/SpectralVec_v2/data/data_analysis/data_split_indices_threshold3.json --predicted-hdf5 ${FIST_LEGACY_ROOT}/SpectralVec/spectral_encoder_v2/predicted_spectra/train/preds.hdf5 ${FIST_LEGACY_ROOT}/SpectralVec/spectral_encoder_v2/predicted_spectra/val/preds.hdf5 ${FIST_LEGACY_ROOT}/SpectralVec/spectral_encoder_v2/predicted_spectra/test/preds.hdf5  --cache-npz ${FIST_LEGACY_ROOT}/SpectralVec/spectral_encoder_v3/experiments/ch4_domain_gap/cache/paired_embeddings.npz --output-dir ${FIST_LEGACY_ROOT}/SpectralVec/spectral_encoder_v3/experiments/ch4_domain_gap
 """
 
 import os

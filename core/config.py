@@ -1,3 +1,4 @@
+import fist_paths as _fp
 """
 config.py - PiST v2 模型配置
 
@@ -13,8 +14,8 @@ import torch
 class DataConfig:
     """数据配置"""
     # 路径
-    hdf5_path: str = "/data/zhangxiaofeng/SpectralVec/spectral_encoder_v3/data/nist20_processed.hdf5"
-    labels_path: str = "/data/zhangxiaofeng/SpectralVec/spectral_encoder_v3/data/labels_with_split.tsv"
+    hdf5_path: str = _fp.LEGACY_ROOT + '/SpectralVec/spectral_encoder_v3/data/nist20_processed.hdf5'
+    labels_path: str = _fp.LEGACY_ROOT + '/SpectralVec/spectral_encoder_v3/data/labels_with_split.tsv'
     
     # 谱图参数
     max_peaks: int = 60  # 最大峰数量

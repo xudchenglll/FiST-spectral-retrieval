@@ -1,3 +1,4 @@
+import fist_paths as _fp
 """E1：ModCos 在合并库（NIST20+GNPS）上的胃癌检索（含真实峰表）。"""
 import json
 import pickle
@@ -6,10 +7,10 @@ import h5py
 import numpy as np
 import pandas as pd
 
-IDX = "/mnt/e/zxf/NIST20_MSMS_Retrieval_Repro/05_Predicted_Spectra_and_Index/Unified_Vector_Index"
-H5 = "/home/xdc/repro/data/nist20_processed.hdf5"
-B = "/home/xdc/repro/bench"
-G = "/mnt/e/zxf/realms_test/gastric"
+IDX = _fp.ZXF_ROOT + '/NIST20_MSMS_Retrieval_Repro/05_Predicted_Spectra_and_Index/Unified_Vector_Index'
+H5 = _fp.REPRO_ROOT + '/data/nist20_processed.hdf5'
+B = _fp.REPRO_ROOT + '/bench'
+G = _fp.ZXF_ROOT + '/realms_test/gastric'
 PPM = 10.0
 NSUB = 300
 

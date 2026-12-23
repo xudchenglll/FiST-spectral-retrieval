@@ -1,3 +1,4 @@
+import fist_paths as _fp
 """任务A：胃癌三源库（NIST20+GNPS+MassBank3）重跑，统一 MassBank 编码版本。"""
 import json
 import pickle
@@ -5,10 +6,10 @@ import pickle
 import numpy as np
 import pandas as pd
 
-B = "/home/xdc/repro/bench"
-G = "/mnt/e/zxf/realms_test/gastric"
-GL = "/mnt/e/zxf/realms_test/gnps_lib"
-MB = "/mnt/e/zxf/realms_test/massbank"
+B = _fp.REPRO_ROOT + '/bench'
+G = _fp.ZXF_ROOT + '/realms_test/gastric'
+GL = _fp.ZXF_ROOT + '/realms_test/gnps_lib'
+MB = _fp.ZXF_ROOT + '/realms_test/massbank'
 PPM = 10.0
 
 data = pickle.load(open(f"{G}/gastric_parsed.pkl", "rb"))

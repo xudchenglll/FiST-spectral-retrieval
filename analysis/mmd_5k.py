@@ -1,9 +1,10 @@
+import fist_paths as _fp
 """在 5,000 对样本上计算校准后的跨域 MMD²（留出化合物口径）。"""
 import json, sys
 import numpy as np
 import torch
 
-B = "/home/xdc/repro/bench"
+B = _fp.REPRO_ROOT + '/bench'
 dev = "cuda" if torch.cuda.is_available() else "cpu"
 
 E_q = np.load(f"{B}/E_q_test.npy")
@@ -14,7 +15,7 @@ ds = np.load(f"{B}/scan_ds.npy", allow_pickle=True)
 te = np.where(ds == "nist20_test")[0]
 E_pte, nm_te = E_pred[te], names[te]
 
-sys.path.insert(0, "/home/xdc/repro/03_Code")
+sys.path.insert(0, _fp.REPRO_ROOT + '/03_Code')
 from train_adapter import BottleneckAdapter
 ad = BottleneckAdapter(dim=512, bottleneck_dim=64).to(dev)
 ad.load_state_dict(torch.load(f"{B}/adapter_full_fixed.pt", map_location=dev))

@@ -1,3 +1,4 @@
+import fist_paths as _fp
 """按论文原图风格重绘 S1（余弦分布）与 S2（校准前后）。"""
 import numpy as np
 import matplotlib
@@ -7,9 +8,9 @@ import matplotlib.pyplot as plt
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 13,
                      "axes.linewidth": 1.2, "axes.edgecolor": "black"})
 
-B = "/home/xdc/repro/bench"
-O1 = "/mnt/e/zxf/figs/S1_style.png"
-O2 = "/mnt/e/zxf/figs/S2_style.png"
+B = _fp.REPRO_ROOT + '/bench'
+O1 = _fp.ZXF_ROOT + '/figs/S1_style.png'
+O2 = _fp.ZXF_ROOT + '/figs/S2_style.png'
 
 # ---- S1 ----
 cos = np.load(f"{B}/binned_cos_full.npz")["cos"].astype(np.float64)

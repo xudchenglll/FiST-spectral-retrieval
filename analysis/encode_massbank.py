@@ -1,3 +1,4 @@
+import fist_paths as _fp
 """编码 MassBank 实验谱。"""
 import json
 import sys
@@ -6,16 +7,16 @@ import time
 import numpy as np
 import torch
 
-sys.path.insert(0, "/home/xdc/repro/03_Code")
+sys.path.insert(0, _fp.REPRO_ROOT + '/03_Code')
 from config import ADDUCT_MAPPING, INSTRUMENT_MAPPING
 from cache_embeddings import spectra_to_pist_input, collate_raw_spectra, load_pist_model
 
-MB = "/mnt/e/zxf/realms_test/massbank"
+MB = _fp.ZXF_ROOT + '/realms_test/massbank'
 dev = "cuda"
 
 rows = json.load(open(f"{MB}/massbank_parsed.json"))
 print("MassBank 记录:", len(rows), flush=True)
-model = load_pist_model("/home/xdc/repro/weights/pist_v2_best.pt", dev)
+model = load_pist_model(_fp.REPRO_ROOT + '/weights/pist_v2_best.pt', dev)
 A_POS = ADDUCT_MAPPING.get("[M+H]+", 0)
 A_NEG = ADDUCT_MAPPING.get("[M-H]-", 0)
 I_ID = INSTRUMENT_MAPPING.get("HCD", 0)

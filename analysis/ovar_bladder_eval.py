@@ -1,3 +1,4 @@
+import fist_paths as _fp
 """卵巢癌 + 膀胱癌：无真值场景下的覆盖率与方法一致性对比（FiST vs ModCos）。"""
 import json
 import os
@@ -9,13 +10,13 @@ import h5py
 import numpy as np
 import torch
 
-sys.path.insert(0, "/home/xdc/repro/03_Code")
+sys.path.insert(0, _fp.REPRO_ROOT + '/03_Code')
 from config import ADDUCT_MAPPING, INSTRUMENT_MAPPING
 from cache_embeddings import spectra_to_pist_input, collate_raw_spectra, load_pist_model
 
-IDX = "/mnt/e/zxf/NIST20_MSMS_Retrieval_Repro/05_Predicted_Spectra_and_Index/Unified_Vector_Index"
-H5 = "/home/xdc/repro/data/nist20_processed.hdf5"
-G = "/mnt/e/zxf/realms_test"
+IDX = _fp.ZXF_ROOT + '/NIST20_MSMS_Retrieval_Repro/05_Predicted_Spectra_and_Index/Unified_Vector_Index'
+H5 = _fp.REPRO_ROOT + '/data/nist20_processed.hdf5'
+G = _fp.ZXF_ROOT + '/realms_test'
 dev = "cuda"
 PPM = 10.0
 SUBSET = 1200
@@ -27,7 +28,7 @@ ik = np.array([m["inchikey"][:14] for m in md])
 real_rows = np.where(src == "nist20")[0]
 o = np.argsort(prec[real_rows]); rows_real = real_rows[o]; prec_real = prec[rows_real]
 emb = np.load(f"{IDX}/embeddings.npy", mmap_mode="r")
-model = load_pist_model("/home/xdc/repro/weights/pist_v2_best.pt", dev)
+model = load_pist_model(_fp.REPRO_ROOT + '/weights/pist_v2_best.pt', dev)
 
 
 def binvec(mz, it, lo=0.0, hi=1000.0, tol=0.05):

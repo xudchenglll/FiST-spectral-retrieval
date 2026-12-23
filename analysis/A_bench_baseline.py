@@ -1,3 +1,4 @@
+import fist_paths as _fp
 """以 bench 嵌入为统一口径，重算「仅 NIST20」基线（胃癌全量查询）。"""
 import json
 import pickle
@@ -5,8 +6,8 @@ import pickle
 import numpy as np
 import pandas as pd
 
-B = "/home/xdc/repro/bench"
-G = "/mnt/e/zxf/realms_test/gastric"
+B = _fp.REPRO_ROOT + '/bench'
+G = _fp.ZXF_ROOT + '/realms_test/gastric'
 PPM = 10.0
 
 data = pickle.load(open(f"{G}/gastric_parsed.pkl", "rb"))

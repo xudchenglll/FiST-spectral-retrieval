@@ -1,3 +1,4 @@
+import fist_paths as _fp
 """胃癌三细胞系：FiST 编码 + 统一索引检索，按面板真值评价。"""
 import csv
 import json
@@ -9,13 +10,13 @@ import time
 import numpy as np
 import torch
 
-sys.path.insert(0, "/home/xdc/repro/03_Code")
+sys.path.insert(0, _fp.REPRO_ROOT + '/03_Code')
 from config import ADDUCT_MAPPING, INSTRUMENT_MAPPING
 from cache_embeddings import spectra_to_pist_input, collate_raw_spectra, load_pist_model
 
-IDX = "/mnt/e/zxf/NIST20_MSMS_Retrieval_Repro/05_Predicted_Spectra_and_Index/Unified_Vector_Index"
-B = "/home/xdc/repro/bench"
-G = "/mnt/e/zxf/realms_test/gastric"
+IDX = _fp.ZXF_ROOT + '/NIST20_MSMS_Retrieval_Repro/05_Predicted_Spectra_and_Index/Unified_Vector_Index'
+B = _fp.REPRO_ROOT + '/bench'
+G = _fp.ZXF_ROOT + '/realms_test/gastric'
 dev = "cuda"
 PPM = 10.0
 MIN_PEAKS = 5
@@ -39,7 +40,7 @@ def truth_ik(name):
 truth_pos = [truth_ik(n) for n in n_pos]
 truth_neg = [truth_ik(n) for n in n_neg]
 
-model = load_pist_model("/home/xdc/repro/weights/pist_v2_best.pt", dev)
+model = load_pist_model(_fp.REPRO_ROOT + '/weights/pist_v2_best.pt', dev)
 
 def encode(recs, pol, pref_mz):
     inputs = []

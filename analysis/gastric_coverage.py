@@ -1,11 +1,12 @@
+import fist_paths as _fp
 """胃癌面板在统一索引中的覆盖率：实验库 vs 完整索引。"""
 import json
 import pickle
 
 import numpy as np
 
-IDX = "/mnt/e/zxf/NIST20_MSMS_Retrieval_Repro/05_Predicted_Spectra_and_Index/Unified_Vector_Index"
-G = "/mnt/e/zxf/realms_test/gastric"
+IDX = _fp.ZXF_ROOT + '/NIST20_MSMS_Retrieval_Repro/05_Predicted_Spectra_and_Index/Unified_Vector_Index'
+G = _fp.ZXF_ROOT + '/realms_test/gastric'
 PPM = 10.0
 P = 1.007276466
 

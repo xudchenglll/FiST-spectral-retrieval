@@ -1,20 +1,21 @@
+import fist_paths as _fp
 """诊断：校准在真实数据上为何没有增益。"""
 import json, pickle, sys
 import numpy as np
 import torch
 
-sys.path.insert(0, "/home/xdc/repro/03_Code")
+sys.path.insert(0, _fp.REPRO_ROOT + '/03_Code')
 from cache_embeddings import load_pist_model
 from train_adapter import BottleneckAdapter
 from config import ADDUCT_MAPPING, INSTRUMENT_MAPPING
 from cache_embeddings import spectra_to_pist_input, collate_raw_spectra
 
-IDX = "/mnt/e/zxf/NIST20_MSMS_Retrieval_Repro/05_Predicted_Spectra_and_Index/Unified_Vector_Index"
-B = "/home/xdc/repro/bench"
+IDX = _fp.ZXF_ROOT + '/NIST20_MSMS_Retrieval_Repro/05_Predicted_Spectra_and_Index/Unified_Vector_Index'
+B = _fp.REPRO_ROOT + '/bench'
 dev = "cuda"
 PPM = 10.0
 
-ref = json.load(open("/mnt/e/zxf/realms_test/ms2_refined.json"))
+ref = json.load(open(_fp.ZXF_ROOT + '/realms_test/ms2_refined.json'))
 md = pickle.load(open(f"{IDX}/metadata.pkl", "rb"))
 src = np.array([m["source"] for m in md])
 prec = np.array([m["precursor_mz"] for m in md], dtype=np.float64)
@@ -47,7 +48,7 @@ print(f"HMDB 候选嵌入: 校准前后余弦 均值 {shift.mean():.4f} 中位 {
 print(f"  余弦<0.99 的比例 {(shift<0.99).mean()*100:.1f}%  <0.95 {(shift<0.95).mean()*100:.1f}%")
 
 # 查询编码
-model = load_pist_model("/home/xdc/repro/weights/pist_v2_best.pt", dev)
+model = load_pist_model(_fp.REPRO_ROOT + '/weights/pist_v2_best.pt', dev)
 inputs = []
 for r in ref:
     pk = np.asarray(r["pk"], float)

@@ -1,3 +1,4 @@
+import fist_paths as _fp
 """胃癌：解析 MS2 → 匹配面板靶标 → 保存可用谱（整文件口径）。"""
 import csv
 import glob
@@ -5,9 +6,9 @@ import os
 import pickle
 import numpy as np
 
-MGF = "/mnt/e/zxf/realms_test/gastric/mgf"
-PANEL = "/mnt/e/zxf/胃癌_panel_unique.csv"
-OUT = "/mnt/e/zxf/realms_test/gastric"
+MGF = _fp.ZXF_ROOT + '/realms_test/gastric/mgf'
+PANEL = _fp.ZXF_ROOT + '/胃癌_panel_unique.csv'
+OUT = _fp.ZXF_ROOT + '/realms_test/gastric'
 TOL = 0.01
 
 panel = list(csv.DictReader(open(PANEL, encoding="utf-8-sig")))

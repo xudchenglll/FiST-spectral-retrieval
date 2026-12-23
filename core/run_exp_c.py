@@ -9,14 +9,14 @@ run_exp_c.py - Exp-C: 表征质量定量分析
 评估模型: Full + A1 (no MDB) + A2 (no Condition) + A4 (no Isomer Sampler)
 
 使用方法:
-    python run_exp_c.py --hdf5 /data/zhangxiaofeng/SpectralVec/spectral_encoder_v3/data/nist20_processed.hdf5 --labels /data/zhangxiaofeng/SpectralVec/spectral_encoder_v3/data/labels_with_split.tsv --full-checkpoint /data/zhangxiaofeng/SpectralVec/spectral_encoder_v3/experiments/pist_v2/best.pt --ablation-dir /data/zhangxiaofeng/SpectralVec/spectral_encoder_v3/experiments/exp_b --output-dir /data/zhangxiaofeng/SpectralVec/spectral_encoder_v3/experiments/exp_c
+    python run_exp_c.py --hdf5 ${FIST_LEGACY_ROOT}/SpectralVec/spectral_encoder_v3/data/nist20_processed.hdf5 --labels ${FIST_LEGACY_ROOT}/SpectralVec/spectral_encoder_v3/data/labels_with_split.tsv --full-checkpoint ${FIST_LEGACY_ROOT}/SpectralVec/spectral_encoder_v3/experiments/pist_v2/best.pt --ablation-dir ${FIST_LEGACY_ROOT}/SpectralVec/spectral_encoder_v3/experiments/exp_b --output-dir ${FIST_LEGACY_ROOT}/SpectralVec/spectral_encoder_v3/experiments/exp_c
 
     # 仅评估 Full 模型
     python run_exp_c.py \
-        --hdf5 /data/zhangxiaofeng/SpectralVec/spectral_encoder_v3/data/nist20_processed.hdf5 \
-        --labels /data/zhangxiaofeng/SpectralVec/spectral_encoder_v3/data/labels_with_split.tsv \
-        --full-checkpoint /data/zhangxiaofeng/SpectralVec/spectral_encoder_v3/experiments/pist_v2/best.pt \
-        --output-dir /data/zhangxiaofeng/SpectralVec/spectral_encoder_v3/experiments/exp_c \
+        --hdf5 ${FIST_LEGACY_ROOT}/SpectralVec/spectral_encoder_v3/data/nist20_processed.hdf5 \
+        --labels ${FIST_LEGACY_ROOT}/SpectralVec/spectral_encoder_v3/data/labels_with_split.tsv \
+        --full-checkpoint ${FIST_LEGACY_ROOT}/SpectralVec/spectral_encoder_v3/experiments/pist_v2/best.pt \
+        --output-dir ${FIST_LEGACY_ROOT}/SpectralVec/spectral_encoder_v3/experiments/exp_c \
         --variants Full
 """
 

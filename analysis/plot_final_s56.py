@@ -1,3 +1,4 @@
+import fist_paths as _fp
 """最终版 S5/S6：与原图同版式，面板标题含 FiST，点数尽量多。"""
 import numpy as np
 import matplotlib
@@ -10,11 +11,11 @@ import umap
 plt.rcParams["font.family"] = "DejaVu Sans"
 plt.rcParams["axes.linewidth"] = 0.9
 
-D5 = np.load(r"E:\zxf\figs\s56_dense.npz")
-D6 = np.load(r"E:\zxf\figs\s6_iso.npz")
+D5 = np.load(_fp.ZXF_ROOT + '/figs/s56_dense.npz')
+D6 = np.load(_fp.ZXF_ROOT + '/figs/s6_iso.npz')
 KEY = None
-OUT5 = r"E:\zxf\figs\S5_final.png"
-OUT6 = r"E:\zxf\figs\S6_final.png"
+OUT5 = _fp.ZXF_ROOT + '/figs/S5_final.png'
+OUT6 = _fp.ZXF_ROOT + '/figs/S6_final.png'
 
 PASTEL = ["#e57373", "#4dd0e1", "#26a69a", "#5c6bc0", "#ffb74d", "#b0bec5",
           "#80cbc4", "#f48fb1", "#aed581", "#9575cd", "#ffd54f", "#90a4ae"]

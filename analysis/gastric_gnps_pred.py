@@ -1,3 +1,4 @@
+import fist_paths as _fp
 """胃癌：在 NIST20+GNPS 实验层之上再叠加校准预测谱（是否引入预校准预测谱的对照）。"""
 import json
 import pickle
@@ -5,10 +6,10 @@ import pickle
 import numpy as np
 import pandas as pd
 
-IDX = "/mnt/e/zxf/NIST20_MSMS_Retrieval_Repro/05_Predicted_Spectra_and_Index/Unified_Vector_Index"
-B = "/home/xdc/repro/bench"
-G = "/mnt/e/zxf/realms_test/gastric"
-GL = "/mnt/e/zxf/realms_test/gnps_lib"
+IDX = _fp.ZXF_ROOT + '/NIST20_MSMS_Retrieval_Repro/05_Predicted_Spectra_and_Index/Unified_Vector_Index'
+B = _fp.REPRO_ROOT + '/bench'
+G = _fp.ZXF_ROOT + '/realms_test/gastric'
+GL = _fp.ZXF_ROOT + '/realms_test/gnps_lib'
 PPM = 10.0
 
 data = pickle.load(open(f"{G}/gastric_parsed.pkl", "rb"))

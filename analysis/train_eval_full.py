@@ -1,3 +1,4 @@
+import fist_paths as _fp
 """全量复刻：21k train 化合物训练 Adapter，在 27,003 条 test 查询上评测。"""
 import json, sys, time
 import numpy as np
@@ -7,17 +8,17 @@ import torch
 import torch.nn.functional as F
 import faiss
 
-sys.path.insert(0, "/home/xdc/repro/03_Code")
+sys.path.insert(0, _fp.REPRO_ROOT + '/03_Code')
 from config import ADDUCT_MAPPING, INSTRUMENT_MAPPING
 from cache_embeddings import spectra_to_pist_input, collate_raw_spectra, load_pist_model
 from train_adapter import BottleneckAdapter
 
-B = "/home/xdc/repro/bench"
-H5 = "/home/xdc/repro/data/nist20_processed.hdf5"
+B = _fp.REPRO_ROOT + '/bench'
+H5 = _fp.REPRO_ROOT + '/data/nist20_processed.hdf5'
 dev = "cuda" if torch.cuda.is_available() else "cpu"
 torch.manual_seed(42); np.random.seed(42)
 INSTR = {"Orbitrap": "HCD", "QTOF": "QTOF", "HCD": "HCD"}
-model = load_pist_model("/home/xdc/repro/weights/pist_v2_best.pt", dev)
+model = load_pist_model(_fp.REPRO_ROOT + '/weights/pist_v2_best.pt', dev)
 
 lab = pd.read_csv(f"{B}/labels_full.tsv", sep="\t")
 spec2ad = dict(zip(lab.spec.astype(str), lab.ionization.astype(str)))
@@ -112,7 +113,7 @@ torch.save(adapter.state_dict(), f"{B}/adapter_full.pt")
 # ---- test 侧 ----
 print("[3] 编码 test 查询 ...", flush=True)
 te_mask = ameta_split = None
-lab_split = pd.read_csv("/home/xdc/repro/data/labels_with_split.tsv", sep="\t")
+lab_split = pd.read_csv(_fp.REPRO_ROOT + '/data/labels_with_split.tsv', sep="\t")
 te_ids = set(lab_split.loc[lab_split.split == "test", "spec_id"].astype(str))
 recs = []
 with h5py.File(H5, "r") as f:

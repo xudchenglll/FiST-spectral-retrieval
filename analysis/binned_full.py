@@ -1,3 +1,4 @@
+import fist_paths as _fp
 """全量重算原始谱图层面的 0.1 Da 分箱余弦分布（与原文同口径）。"""
 import h5py, json
 import numpy as np
@@ -5,10 +6,10 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-H5 = "/home/xdc/repro/data/nist20_processed.hdf5"
-PRED = "/home/xdc/repro/bench/pred_full/preds.hdf5"
-FIG = "/mnt/e/zxf/thesis_extract/figures"
-OUT = "/home/xdc/repro/bench/binned_cos_full.npz"
+H5 = _fp.REPRO_ROOT + '/data/nist20_processed.hdf5'
+PRED = _fp.REPRO_ROOT + '/bench/pred_full/preds.hdf5'
+FIG = _fp.ZXF_ROOT + '/thesis_extract/figures'
+OUT = _fp.REPRO_ROOT + '/bench/binned_cos_full.npz'
 
 # 1. 载入真实谱（按 spec 名）
 real = {}
@@ -75,7 +76,7 @@ print(f"配对 {len(cosines):,} | 均值 {cosines.mean():.4f} | 中位 {np.media
 np.savez(OUT, cos=cosines)
 json.dump(dict(n=int(len(cosines)), mean=float(cosines.mean()),
                median=float(np.median(cosines)), lt03=float((cosines < 0.3).mean())),
-          open("/home/xdc/repro/bench/binned_cos_full.json", "w"), indent=2)
+          open(_fp.REPRO_ROOT + '/bench/binned_cos_full.json', "w"), indent=2)
 
 plt.rcParams.update({"font.size": 9, "axes.linewidth": 0.8, "figure.dpi": 300,
                      "axes.spines.top": False, "axes.spines.right": False})

@@ -1,9 +1,10 @@
+import fist_paths as _fp
 """细化：只在“正确条目确实存在于库中”的子集上评估。"""
 import json, pickle, sys
 import numpy as np
 
-IDX = "/mnt/e/zxf/NIST20_MSMS_Retrieval_Repro/05_Predicted_Spectra_and_Index/Unified_Vector_Index"
-B = "/home/xdc/repro/bench"
+IDX = _fp.ZXF_ROOT + '/NIST20_MSMS_Retrieval_Repro/05_Predicted_Spectra_and_Index/Unified_Vector_Index'
+B = _fp.REPRO_ROOT + '/bench'
 PPM = 10.0
 
 rows_meta = json.load(open(f"{B}/gnps_rows.json"))

@@ -1,3 +1,4 @@
+import fist_paths as _fp
 """外部验证：GNPS 公共实验谱库（ALL_GNPS.mgf）在统一索引上的检索精度。"""
 import json, os, pickle, re, sys
 import numpy as np
@@ -6,14 +7,14 @@ from rdkit import Chem, RDLogger
 from rdkit.Chem import inchi
 
 RDLogger.DisableLog("rdApp.*")
-sys.path.insert(0, "/home/xdc/repro/03_Code")
+sys.path.insert(0, _fp.REPRO_ROOT + '/03_Code')
 from config import ADDUCT_MAPPING, INSTRUMENT_MAPPING
 from cache_embeddings import spectra_to_pist_input, collate_raw_spectra, load_pist_model
 from train_adapter import BottleneckAdapter
 
-IDX = "/mnt/e/zxf/NIST20_MSMS_Retrieval_Repro/05_Predicted_Spectra_and_Index/Unified_Vector_Index"
-MGF = "/mnt/e/ihdu/wjo/second_experimnet/data/ALL_GNPS.mgf"
-B = "/home/xdc/repro/bench"
+IDX = _fp.ZXF_ROOT + '/NIST20_MSMS_Retrieval_Repro/05_Predicted_Spectra_and_Index/Unified_Vector_Index'
+MGF = _fp.IHD_ROOT + '/wjo/second_experimnet/data/ALL_GNPS.mgf'
+B = _fp.REPRO_ROOT + '/bench'
 dev = "cuda"
 PPM = 10.0
 
@@ -89,7 +90,7 @@ json.dump(rows, open(f"{B}/gnps_rows.json", "w"))
 print("SAVED_META", flush=True)
 
 # ---------- 编码 ----------
-model = load_pist_model("/home/xdc/repro/weights/pist_v2_best.pt", dev)
+model = load_pist_model(_fp.REPRO_ROOT + '/weights/pist_v2_best.pt', dev)
 inputs = []
 for r in rows:
     inputs.append(spectra_to_pist_input(np.asarray(r["mz"], np.float64),

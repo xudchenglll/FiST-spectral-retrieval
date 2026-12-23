@@ -1,9 +1,10 @@
+import fist_paths as _fp
 """解析 MoNA Experimental MSP（10.7 GB），筛选 MS2 记录并保存为压缩数组。"""
 import time
 import numpy as np
 
-PATH = "/mnt/e/zxf/realms_test/mona/MoNA-export-Experimental_Spectra.msp"
-OUT = "/mnt/e/zxf/realms_test/mona/mona_ms2.npz"
+PATH = _fp.ZXF_ROOT + '/realms_test/mona/MoNA-export-Experimental_Spectra.msp'
+OUT = _fp.ZXF_ROOT + '/realms_test/mona/mona_ms2.npz'
 
 t0 = time.time()
 n_total = 0
