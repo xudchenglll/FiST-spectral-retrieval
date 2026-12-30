@@ -56,6 +56,7 @@ Python 3.10.22, PyTorch 2.5.1+cu121 (CUDA 12.1), NumPy 2.2.6, pandas 2.3.3, scik
 4. **Cluster bootstrap** — `analysis/gastric_cluster_bootstrap.py` (compound clusters across cell lines), `analysis/gastric_cluster_bootstrap_cellstrat.py` (cell-line-stratified sensitivity).
 5. **PubChem re-ranking leak fix** — `analysis/rerank_v2_nestedcv.py` (compound-grouped 5-fold tuning), `analysis/rerank_v2_tanimoto_oof.py`.
 6. **Instrument/CE/source stratification** — `analysis/nist20_instrument_ce_analysis.py`, `analysis/ce_source_metadata_summary.py`.
+7. **Predicted-layer rescue/crowding decomposition** — `analysis/gastric_pred_decomp.py` (per-query NIST20-only vs NIST20+calibrated-HMDB-predicted comparisons; outputs `pred_decomp_perquery.npz` and `pred_decomp_summary.json`).
 
 Each script reads cached arrays produced by the preceding preprocessing/model stages described in `docs/CORE_README_legacy.md`; key inputs include `train_real_emb.npy`, `train_real_ik.npy`, `meta_a.parquet`, `E_q_test.npy`, `E_q_meta.npz`, `scan_pred.npy`, `migration_perquery.npz`, `mona_mechanism_official_top1.npz`, `gnps_emb.npz`, `massbank_emb3.npz` and the gastric `emb_*.npz` files. The scripts write JSON/NPZ outputs; all outputs quoted in the manuscript are in `补充实验_表格版.md` with file names and script names.
 
