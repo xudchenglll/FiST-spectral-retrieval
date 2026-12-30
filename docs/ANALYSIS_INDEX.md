@@ -1,4 +1,4 @@
-# Analysis script index
+﻿# Analysis script index
 
 One-line purpose of each script in `analysis/` (from the script docstring). All scripts resolve data roots from environment variables through `fist_paths.py`; see the repository README for the variables.
 
@@ -84,3 +84,4 @@ One-line purpose of each script in `analysis/` (from the script docstring). All 
 | `nist20_instrument_ce_analysis.py` | NIST20 test instrument/true-CE stratification and opposite-instrument library analysis. |
 | `ce_source_metadata_summary.py` | CE/instrument metadata coverage and GNPS CE-sweep summary by polarity. |
 | `make_standards_shortlist.py` | Prioritized standards-validation candidate shortlist from existing gastric target statistics. |
+| `gastric_pred_decomp.py` | Per-query NIST20-only vs NIST20+HMDB-predicted decomposition: newly rescued coverage, conditional-hit change and Top-1 gains/losses. |
